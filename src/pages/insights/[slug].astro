@@ -71,6 +71,14 @@ const articleLd = {
   <div class="prose">
     <Content />
     {
+      (entry.data.slug === "timeline" || entry.data.slug === "hqa-vs-golden-visa") && (
+        <p>
+          Portugal's new Nationality Law took effect in May 2026. Citizenship now generally requires {yearsToCitizenship} of legal residence for non-EU nationals, {yearsToCitizenshipNote}, counted from the first residence permit.{" "}
+          <a href="/insights/residence-to-citizenship">From residence to a Portuguese passport</a> is the longer note.
+        </p>
+      )
+    }
+    {
       entry.data.slug === "residence-to-citizenship" && (
         <p>
           The law changed in 2026. For most people who are not EU nationals, the period before applying for citizenship is now generally {yearsToCitizenship}. {yearsToCitizenshipNote}. Transitional rules may apply to people who were already resident. Check your own case with Portuguese counsel.

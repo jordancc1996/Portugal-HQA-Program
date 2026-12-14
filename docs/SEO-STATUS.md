@@ -32,6 +32,7 @@ Last updated: 2026-12-14. Main: first local commit, not pushed.
 | 2026-12-12 | Magazine restyle: white page, Nunito Sans, home front page, drawer menu. Style guide removed. | Build passed. Not merged. | — |
 | 2026-12-14 | Inner pages and eight insights. Home story links point at the new essays. | Build passed. 22 pages. Link check clean. Not merged. | — |
 | 2026-12-14 | Office address added to the footer, contact page, privacy draft and Organization JSON-LD. | Not merged. | — |
+| 2026-12-14 | Timeline and Golden Visa comparison now state the May 2026 nationality law, using the year counts from facts.ts. | Not merged. | — |
 
 ## Open items (in order)
 1. The site has a local commit and is not merged. Owner approval is still needed before a merge.

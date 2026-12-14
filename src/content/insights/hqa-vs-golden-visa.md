@@ -23,6 +23,6 @@ The Golden Visa suits someone who wants an investment-based residence route and 
 
 The list below uses only the HQA figures this site already publishes. The Golden Visa column is deliberately empty of numbers. A blank is more honest than a remembered fee. Time in Portugal, the starting investment and the year count toward citizenship eligibility are all indicative, including on the HQA side.
 
-Citizenship is the point where the two conversations often merge. Portugal's nationality rules have been under revision. A year count on a residence page is not a promise of a passport. Read [from residence to a Portuguese passport](/insights/residence-to-citizenship) before you treat either route as a nationality plan.
+Citizenship is the point where the two conversations often merge. A year count on a residence page is not a promise of a passport.
 
 Fees are a third subject, and they are not in this table. Professional fees and government charges [vary by case](/costs-and-tax). A specialist can price a real file. A webpage should not invent the invoice.

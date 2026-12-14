@@ -25,6 +25,6 @@ The residence visa is the consular application where you live. You do not travel
 
 ## What people confuse with the timeline
 
-Time in the country, once you hold the permit, is not the same thing as time spent waiting for the permit. The stay figure below is the indicative minimum this site publishes. It is not an estimate of processing. The year count below is the indicative stretch toward citizenship eligibility. It is not a processing time either, and nationality rules have been under revision.
+Time in the country, once you hold the permit, is not the same thing as time spent waiting for the permit. The stay figure below is the indicative minimum this site publishes. It is not an estimate of processing. The year count below is the indicative stretch toward citizenship eligibility. It is not a processing time either.
 
 If someone offers you a guaranteed month, ask which official calendar it comes from. If they cannot name one, treat the date as a guess. The [programme page](/programme) is where the published figures live when they are ready to be checked. [Costs and tax](/costs-and-tax) is the other page people open while they wait, and it is just as unwilling to invent a fee.
