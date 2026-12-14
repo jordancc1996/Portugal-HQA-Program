@@ -1,0 +1,17 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  name: string;
+  required?: boolean;
+}
+
+const { id, label, name, required = false } = Astro.props;
+---
+
+<div class="field">
+  <label class="field__label" for={id}>
+    {label}{required ? " *" : ""}
+  </label>
+  <textarea class="field__control" id={id} name={name} required={required}></textarea>
+</div>

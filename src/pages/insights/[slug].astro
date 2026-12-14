@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+import Container from "../../components/Container.astro";
+import StoryGrid from "../../components/StoryGrid.astro";
+import StoryCard from "../../components/StoryCard.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import {
+  daysInPortugal,
+  incentiveRegime,
+  startingInvestment,
+  typicalTimeline,
+  yearsToCitizenship,
+  yearsToCitizenshipNote,
+} from "../../data/facts";
+
+export async function getStaticPaths() {
+  const insights = await getCollection("insights");
+  return insights.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const others = (await getCollection("insights"))
+  .filter((item) => item.data.slug !== entry.data.slug)
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
+  .slice(0, 2);
+
+const updated = entry.data.updated
+  .toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+  .toUpperCase();
+
+const factCopy: Record<string, string> = {
+  startingInvestment: `The indicative starting investment published here is ${startingInvestment}.`,
+  daysInPortugal: `The time in Portugal published here is ${daysInPortugal} a year.`,
+  yearsToCitizenship: `The year count published here, before citizenship eligibility, is ${yearsToCitizenship}.`,
+  typicalTimeline: `The timeline published here ${typicalTimeline}.`,
+};
+
+const articleLd = {
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: entry.data.image,
+  dateModified: entry.data.updated.toISOString(),
+  publisher: {
+    "@type": "Organization",
+    name: "Portugal HQA",
+    url: "https://portugalhqaprogram.com",
+  },
+};
+---
+
+<PageLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  label={entry.data.category}
+  image={entry.data.image}
+  imageAlt={entry.data.imageAlt}
+  figures
+  crumbs={[
+    { name: "Insights", href: "/insights" },
+    { name: entry.data.title, href: `/insights/${entry.data.slug}` },
+  ]}
+  jsonLd={[articleLd]}
+>
+  <p class="article-meta">{entry.data.readTime.toUpperCase()} · UPDATED {updated}</p>
+  <div class="prose">
+    <Content />
+    {
+      entry.data.slug === "residence-to-citizenship" && (
+        <p>
+          The law changed in 2026. For most people who are not EU nationals, the period before applying for citizenship is now generally {yearsToCitizenship}. {yearsToCitizenshipNote}. Transitional rules may apply to people who were already resident. Check your own case with Portuguese counsel.
+        </p>
+      )
+    }
+    {
+      entry.data.mentions?.map((key) => (
+        <p>{factCopy[key]}</p>
+      ))
+    }
+    {
+      entry.data.slug === "hqa-vs-golden-visa" && (
+        <ul class="quiet-list compare">
+          <li>
+            <span>Question</span>
+            <span>HQA</span>
+            <span>Golden Visa</span>
+          </li>
+          <li>
+            <span>What it is tied to</span>
+            <span>A qualifying activity in technology, research or innovation</span>
+            <span>A separate investment route. This site does not publish its thresholds.</span>
+          </li>
+          <li>
+            <span>Starting point</span>
+            <span>{startingInvestment}, indicative</span>
+            <span>No figure is published here. Confirm the current threshold with counsel.</span>
+          </li>
+          <li>
+            <span>Time in Portugal</span>
+            <span>{daysInPortugal} a year, indicative</span>
+            <span>Confirm the current stay rule with counsel.</span>
+          </li>
+          <li>
+            <span>Citizenship</span>
+            <span>{yearsToCitizenship} to eligibility, indicative. {yearsToCitizenshipNote}.</span>
+            <span>Confirm your own case with counsel.</span>
+          </li>
+        </ul>
+      )
+    }
+    {
+      entry.data.slug === "tax-for-new-residents" && (
+        <p>
+          The regime people ask about by name is {incentiveRegime}. Whether it fits a file is a question for a Portuguese tax adviser. This article does not set out rates.
+        </p>
+      )
+    }
+  </div>
+  <Fragment slot="after">
+    <SectionTitle title="More insights" />
+    <Container>
+      <StoryGrid>
+        {
+          others.map((item) => (
+            <StoryCard
+              image={item.data.image}
+              alt={item.data.imageAlt}
+              category={item.data.category}
+              title={item.data.title}
+              href={`/insights/${item.data.slug}`}
+            />
+          ))
+        }
+      </StoryGrid>
+    </Container>
+  </Fragment>
+</PageLayout>

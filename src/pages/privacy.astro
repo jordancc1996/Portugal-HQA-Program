@@ -1,0 +1,44 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { address, contactEmail } from "../data/site";
+
+const description =
+  "What the enquiry form collects, why those details are kept, who is named as the processor, and the rights a person can use under the GDPR rules.";
+---
+
+<PageLayout
+  title="Privacy"
+  description={description}
+  label="Legal"
+  crumbs={[
+    { name: "Legal", href: "/privacy" },
+    { name: "Privacy", href: "/privacy" },
+  ]}
+>
+  <div class="prose">
+    <p class="draft-note">Draft. To be reviewed by a lawyer before launch.</p>
+    <p>
+      This page describes the enquiry form on the <a href="/contact">contact page</a>. It is a draft. It is not a finished privacy notice.
+    </p>
+    <h2>What the form collects</h2>
+    <p>
+      The form asks for your name, email address, phone number, country of residence, profile, investment range, timeframe and message. It also records that you agreed to be contacted, and the path of the page you sent it from. Phone, investment range, timeframe and message are optional.
+    </p>
+    <h2>Why</h2>
+    <p>
+      The details are used to reply to your enquiry and to form a first view of whether a conversation about the HQA route is useful. They are not used to build a public profile, and they are not sold.
+    </p>
+    <h2>Who processes them</h2>
+    <p>
+      Portugal HQA, {address.street}, {address.postalCode} {address.city}, {address.country}, is responsible for these enquiry details. Enquiries are delivered by email through Formcarry (formcarry.com), which processes them on our behalf.
+    </p>
+    <h2>How long they are kept</h2>
+    <p>
+      A retention period has not been set. Details should be kept only as long as needed to answer the enquiry, then deleted. The period will be added here after counsel reviews this draft.
+    </p>
+    <h2>Your rights</h2>
+    <p>
+      Under the GDPR you can ask for access, correction, deletion or restriction, and you can object to the use of your details. You can also complain to a supervisory authority. Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or use the contact page. The limits of the site itself are in the <a href="/disclaimer">disclaimer</a>.
+    </p>
+  </div>
+</PageLayout>

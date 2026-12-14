@@ -1,0 +1,29 @@
+---
+interface Option {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  id: string;
+  label: string;
+  name: string;
+  options: Option[];
+  required?: boolean;
+  placeholder?: string;
+}
+
+const { id, label, name, options, required = false, placeholder = "Select" } = Astro.props;
+const errorId = `${id}-error`;
+---
+
+<div class="field">
+  <label class="field__label" for={id}>
+    {label}{required ? " *" : ""}
+  </label>
+  <select class="field__control" id={id} name={name} required={required} aria-describedby={errorId}>
+    <option value="" disabled selected>{placeholder}</option>
+    {options.map((option) => <option value={option.value}>{option.label}</option>)}
+  </select>
+  <p class="field__error" id={errorId} hidden></p>
+</div>

@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+
+interface Props {
+  image: string;
+  alt: string;
+  title: string;
+  deck: string;
+  href: string;
+  button: string;
+}
+
+const { image, alt, title, deck, href, button } = Astro.props;
+---
+
+<section class="band" aria-label={title}>
+  <div class="band__media">
+    <Image class="fade-img" src={image} alt={alt} width={2000} height={1333} loading="lazy" />
+    <div class="shade"></div>
+  </div>
+  <div class="band__copy">
+    <h2>{title}</h2>
+    <p class="deck">{deck}</p>
+    <Button variant="white" href={href}>{button}</Button>
+  </div>
+</section>

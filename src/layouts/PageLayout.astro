@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "./BaseLayout.astro";
+import ConsultationCTA from "../components/ConsultationCTA.astro";
+import { figuresLine } from "../data/facts";
+
+interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  label: string;
+  crumbs: Crumb[];
+  image?: string;
+  imageAlt?: string;
+  cta?: boolean;
+  figures?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  label,
+  crumbs,
+  image,
+  imageAlt = "",
+  cta = true,
+  figures = false,
+  jsonLd = [],
+} = Astro.props;
+
+const trail = [{ name: "Home", href: "/" }, ...crumbs];
+const breadcrumbLd = {
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map((crumb, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: crumb.name,
+    item: new URL(crumb.href, Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  documentTitle={`${title} | Portugal HQA Program`}
+  description={description}
+  image={image}
+  jsonLd={[breadcrumbLd, ...jsonLd]}
+>
+  {
+    image ? (
+      <section class="hero hero--page">
+        <div class="hero__media">
+          <Image class="fade-img" src={image} alt={imageAlt} width={2000} height={1333} loading="eager" />
+          <div class="shade"></div>
+        </div>
+        <div class="hero__copy">
+          <p class="page-kicker">{label}</p>
+          <h1>{title}</h1>
+        </div>
+      </section>
+    ) : (
+      <header class="page-plain">
+        <p class="story-card__label">{label}</p>
+        <h1 class="page-h1">{title}</h1>
+      </header>
+    )
+  }
+  {
+    Astro.slots.has("default") && (
+      <div class="page-body">
+        <slot />
+      </div>
+    )
+  }
+  <slot name="wide" />
+  {figures && <p class="figures-line">{figuresLine}</p>}
+  {cta && <ConsultationCTA />}
+  <slot name="after" />
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+interface Item {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: readonly Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<div>
+  {
+    items.map((item) => (
+      <details class="acc">
+        <summary>
+          <span>{item.question}</span>
+          <span class="acc__plus" aria-hidden="true"></span>
+        </summary>
+        <p class="acc__answer">{item.answer}</p>
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/Container.astro";
+import Hero from "../components/Hero.astro";
+import StoryGrid from "../components/StoryGrid.astro";
+import StoryCard from "../components/StoryCard.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import Facts from "../components/Facts.astro";
+import PhotoBand from "../components/PhotoBand.astro";
+import Steps from "../components/Steps.astro";
+import Accordion from "../components/Accordion.astro";
+import Button from "../components/Button.astro";
+import ConsultationForm from "../components/ConsultationForm.astro";
+import { daysInPortugal, factsNote, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
+import { faqs } from "../data/faq";
+import { photos } from "../data/photos";
+
+const description =
+  "An independent guide to the Portugal HQA visa: eligibility, indicative investment, the application process, and how it compares with the Golden Visa.";
+
+const faqLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Portugal HQA Visa"
+  documentTitle="Portugal HQA Visa | Independent Guide for Investors and Families"
+  description={description}
+  image={photos.hero.src}
+  jsonLd={[faqLd]}
+>
+  <Hero
+    image={photos.hero.src}
+    alt={photos.hero.alt}
+    title="Portugal's quiet route to European residence"
+    deck="How the HQA programme works for founders, investors and their families"
+    href="/insights/hqa-explained"
+  />
+
+  <Container class="home-top">
+    <StoryGrid>
+      <StoryCard
+        image={photos.office.src}
+        alt={photos.office.alt}
+        category="Programme"
+        title="What the HQA residency route is, and who it is really for"
+        href="/insights/hqa-explained"
+      />
+      <StoryCard
+        image={photos.facade.src}
+        alt={photos.facade.alt}
+        category="Comparison"
+        title="HQA or the Golden Visa: how the two routes differ in 2026"
+        href="/insights/hqa-vs-golden-visa"
+      />
+      <StoryCard
+        image={photos.rooftops.src}
+        alt={photos.rooftops.alt}
+        category="Families"
+        title="Bringing your spouse, children and parents to Portugal"
+        href="/insights/family-members"
+      />
+      <StoryCard
+        image={photos.porto.src}
+        alt={photos.porto.alt}
+        category="Tax"
+        title="Portugal's tax landscape for new residents, explained simply"
+        href="/insights/tax-for-new-residents"
+      />
+    </StoryGrid>
+  </Container>
+
+  <SectionTitle title="At a glance" />
+  <Facts
+    note={factsNote}
+    items={[
+      { value: startingInvestment, label: "Indicative starting investment" },
+      { value: daysInPortugal, label: "Per year in Portugal" },
+      { value: yearsToCitizenship, label: "To citizenship eligibility" },
+      { value: travelArea, label: "Travel for the family" },
+    ]}
+  />
+
+  <div style="height:64px"></div>
+  <PhotoBand
+    image={photos.coast.src}
+    alt={photos.coast.alt}
+    title="Speak privately with a specialist"
+    deck="A confidential first conversation, with no obligation"
+    href="/#consultation"
+    button="Request a consultation"
+  />
+
+  <SectionTitle title="How it works" />
+  <Container>
+    <Steps
+      items={[
+        {
+          title: "Private assessment",
+          text: "A confidential review of your profile, goals and family.",
+        },
+        {
+          title: "Programme selection",
+          text: "Choosing the qualifying research or innovation project.",
+        },
+        {
+          title: "Residence visa",
+          text: "Application at the Portuguese consulate where you live.",
+        },
+        {
+          title: "Arrival in Portugal",
+          text: "Biometrics with AIMA and your first stay.",
+        },
+        {
+          title: "Residence permit",
+          text: "Your card is issued and your family can follow.",
+        },
+      ]}
+    />
+    <div class="center-action">
+      <Button variant="outline" href="/process">The full process</Button>
+    </div>
+  </Container>
+
+  <SectionTitle title="Most read" />
+  <Container>
+    <StoryGrid>
+      <StoryCard
+        image={photos.cascais.src}
+        alt={photos.cascais.alt}
+        category="Living"
+        title="Lisbon, Cascais or Comporta: where international families settle"
+        href="/insights/where-to-live"
+      />
+      <StoryCard
+        image={photos.tram.src}
+        alt={photos.tram.alt}
+        category="Process"
+        title="A realistic timeline from first call to residence card"
+        href="/insights/timeline"
+      />
+      <StoryCard
+        image={photos.building.src}
+        alt={photos.building.alt}
+        category="Investment"
+        title="Where HQA capital actually goes, and what you get back"
+        href="/insights/where-the-capital-goes"
+      />
+      <StoryCard
+        image={photos.sintra.src}
+        alt={photos.sintra.alt}
+        category="Citizenship"
+        title="From residence to a Portuguese passport: what to expect"
+        href="/insights/residence-to-citizenship"
+      />
+    </StoryGrid>
+  </Container>
+
+  <div id="questions">
+    <SectionTitle title="Questions" />
+    <Container>
+      <Accordion items={faqs} />
+    </Container>
+  </div>
+
+  <section class="consult" id="consultation">
+    <div class="consult-inner">
+      <div data-consult-intro>
+        <p class="section-label" style="margin-bottom:0">Private consultation</p>
+        <h2>Tell us a little about yourself</h2>
+        <p class="consult-lead">
+          A specialist will reply personally within two business days with an honest view of whether HQA suits you.
+        </p>
+      </div>
+      <ConsultationForm />
+    </div>
+  </section>
+</BaseLayout>

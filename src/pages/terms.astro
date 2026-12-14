@@ -1,0 +1,29 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+const description =
+  "The terms for reading this independent guide to the Portugal HQA route, and the limits of the general information published across these pages.";
+---
+
+<PageLayout
+  title="Terms"
+  description={description}
+  label="Legal"
+  crumbs={[
+    { name: "Legal", href: "/terms" },
+    { name: "Terms", href: "/terms" },
+  ]}
+>
+  <div class="prose">
+    <p class="draft-note">Draft. To be reviewed by a lawyer before launch.</p>
+    <p>
+      You may read these pages for your own information. You may not copy them onto another site, or present them as official advice. The text is published by this site. Official rules remain the property of the bodies that issue them.
+    </p>
+    <p>
+      The pages are general information. They are not an offer, a recommendation, or a client relationship. A form submission does not appoint anyone as your lawyer or tax adviser.
+    </p>
+    <p>
+      Figures on the site are indicative. They can be wrong, and they can go out of date. Check the <a href="/disclaimer">disclaimer</a> before you rely on a number, and the <a href="/privacy">privacy page</a> before you send an enquiry.
+    </p>
+  </div>
+</PageLayout>

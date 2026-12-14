@@ -1,0 +1,36 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import ConsultationForm from "../components/ConsultationForm.astro";
+import { address, contactEmail } from "../data/site";
+
+const description =
+  "Request a private conversation about the Portugal HQA route. A specialist replies in person within two business days. This is not legal advice.";
+---
+
+<PageLayout
+  title="Contact"
+  description={description}
+  label="Contact"
+  cta={false}
+  crumbs={[{ name: "Contact", href: "/contact" }]}
+>
+  <div class="prose">
+    <p>
+      Send a short note about your profile and your timing. A specialist replies personally within two business days. If you would rather read first, start with <a href="/programme">the programme</a> or the <a href="/privacy">privacy page</a>.
+    </p>
+  </div>
+  <ConsultationForm />
+  <p class="facts-note">
+    <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+  </p>
+  <address class="office">
+    <p class="office__label">Office</p>
+    <p>
+      {address.street}<br />
+      {address.postalCode} {address.city}<br />
+      {address.country}
+    </p>
+    <p>By appointment</p>
+    <a class="office__map" href={address.mapsUrl} target="_blank" rel="noopener">View on map</a>
+  </address>
+</PageLayout>

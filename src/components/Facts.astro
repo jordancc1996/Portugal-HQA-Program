@@ -1,0 +1,27 @@
+---
+interface Fact {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  items: Fact[];
+  note?: string;
+}
+
+const { items, note } = Astro.props;
+---
+
+<div class="container-890">
+  <div class="facts">
+    {
+      items.map((item) => (
+        <div class="fact">
+          <p class="fact__value">{item.value}</p>
+          <span class="fact__label">{item.label}</span>
+        </div>
+      ))
+    }
+  </div>
+  {note && <p class="facts-note">{note}</p>}
+</div>

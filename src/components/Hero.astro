@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  image: string;
+  alt: string;
+  title: string;
+  deck: string;
+  href?: string;
+}
+
+const { image, alt, title, deck, href } = Astro.props;
+---
+
+{
+  href ? (
+    <a class="hero" href={href}>
+      <span class="hero__media">
+        <Image class="fade-img" src={image} alt={alt} width={2000} height={1333} loading="eager" />
+        <span class="shade"></span>
+      </span>
+      <span class="hero__copy">
+        <h1>{title}</h1>
+        <span class="deck">{deck}</span>
+      </span>
+    </a>
+  ) : (
+    <section class="hero" aria-label={title}>
+      <div class="hero__media">
+        <Image class="fade-img" src={image} alt={alt} width={2000} height={1333} loading="eager" />
+        <div class="shade"></div>
+      </div>
+      <div class="hero__copy">
+        <h1>{title}</h1>
+        <p class="deck">{deck}</p>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+import Container from "../../components/Container.astro";
+import StoryGrid from "../../components/StoryGrid.astro";
+import StoryCard from "../../components/StoryCard.astro";
+
+const description =
+  "Considered reading on the Portugal HQA route: the programme, the Golden Visa comparison, tax, families, living in Portugal, and citizenship.";
+
+const filters = [
+  { label: "All", href: "/insights", category: "" },
+  { label: "Programme", href: "/insights?category=programme", category: "programme" },
+  { label: "Comparison", href: "/insights?category=comparison", category: "comparison" },
+  { label: "Process", href: "/insights?category=process", category: "process" },
+  { label: "Families", href: "/insights?category=families", category: "families" },
+  { label: "Tax", href: "/insights?category=tax", category: "tax" },
+  { label: "Living", href: "/insights?category=living", category: "living" },
+  { label: "Investment", href: "/insights?category=investment", category: "investment" },
+  { label: "Citizenship", href: "/insights?category=citizenship", category: "citizenship" },
+];
+
+const insights = (await getCollection("insights")).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf(),
+);
+---
+
+<PageLayout
+  title="Considered reading"
+  description={description}
+  label="Insights"
+  crumbs={[{ name: "Insights", href: "/insights" }]}
+>
+  <div class="prose">
+    <p>
+      Short essays on one residence route. Start with the <a href="/programme">programme</a> if you want the structure, or the <a href="/process">process</a> if you want the sequence.
+    </p>
+  </div>
+  <Fragment slot="wide">
+    <nav class="filter-row" aria-label="Categories">
+      {
+        filters.map((item) => (
+          <a class="nav-link" href={item.href} data-filter={item.category} aria-current={item.category === "" ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <p class="result-line" data-query-line hidden></p>
+    <p class="result-line" data-empty-line hidden>No results</p>
+    <Container>
+      <StoryGrid>
+        {
+          insights.map((entry) => (
+            <div
+              data-insight
+              data-category={entry.data.category}
+              data-title={entry.data.title}
+              data-description={entry.data.description}
+            >
+              <StoryCard
+                image={entry.data.image}
+                alt={entry.data.imageAlt}
+                category={entry.data.category}
+                title={entry.data.title}
+                href={`/insights/${entry.data.slug}`}
+              />
+            </div>
+          ))
+        }
+      </StoryGrid>
+    </Container>
+  </Fragment>
+</PageLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const category = (params.get("category") || "").toLowerCase();
+  const q = (params.get("q") || "").trim();
+  const needle = q.toLowerCase();
+  let shown = 0;
+
+  document.querySelectorAll("[data-insight]").forEach((card) => {
+    if (!(card instanceof HTMLElement)) return;
+    const cat = (card.dataset.category || "").toLowerCase();
+    const hay = `${card.dataset.title || ""} ${card.dataset.description || ""}`.toLowerCase();
+    const visible = (!category || cat === category) && (!needle || hay.includes(needle));
+    card.hidden = !visible;
+    if (visible) shown += 1;
+  });
+
+  document.querySelectorAll("[data-filter]").forEach((link) => {
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const value = (link.dataset.filter || "").toLowerCase();
+    if (value === category) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  const queryLine = document.querySelector("[data-query-line]");
+  if (queryLine instanceof HTMLElement) {
+    if (q) {
+      queryLine.hidden = false;
+      queryLine.textContent = `Results for “${q}”`;
+    } else {
+      queryLine.hidden = true;
+    }
+  }
+
+  const emptyLine = document.querySelector("[data-empty-line]");
+  if (emptyLine instanceof HTMLElement) emptyLine.hidden = shown !== 0;
+</script>

@@ -1,0 +1,27 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { figuresLine } from "../data/facts";
+import { siteDisclaimer } from "../data/site";
+
+const description =
+  "This site is an independent guide to the Portugal HQA route. It is not legal, tax or immigration advice, and every figure it publishes is indicative.";
+---
+
+<PageLayout
+  title="Disclaimer"
+  description={description}
+  label="Legal"
+  crumbs={[
+    { name: "Legal", href: "/disclaimer" },
+    { name: "Disclaimer", href: "/disclaimer" },
+  ]}
+>
+  <div class="prose">
+    <p class="draft-note">Draft. To be reviewed by a lawyer before launch.</p>
+    <p>{siteDisclaimer}</p>
+    <p>{figuresLine}</p>
+    <p>
+      Residence, tax and nationality rules change. A page on this site can lag behind the law. Decisions about a move, an investment or a family member belong with qualified Portuguese counsel, not with a general article. Read the <a href="/editorial-policy">editorial policy</a> for how pages are checked, and <a href="/contact">contact</a> if a sentence looks wrong.
+    </p>
+  </div>
+</PageLayout>

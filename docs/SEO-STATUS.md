@@ -1,0 +1,43 @@
+# Portugal HQA Program — SEO status
+
+Last updated: 2026-12-14. Main: first local commit, not pushed.
+
+## Site facts
+- Preferred host: https://portugalhqaprogram.com · Stack: Astro static, Tailwind CSS v4 · Staging: not set
+- Business details (this site only): independent editorial site about Portugal's HQA residency route. Office: Tv. das Pedras Negras 1, 2nd Floor, 1100-404 Lisboa, Portugal. Stored in src/data/site.ts.
+- Facts file: src/data/facts.ts · Navigation data: src/data/navigation.ts · Photo registry: src/data/photos.ts
+
+## Protected facts and wording
+- Footer disclaimer, keep it exactly: "portugalhqaprogram.com is an independent information resource. It is not affiliated with the Portuguese government, AIMA or any public agency, and does not provide legal, tax or immigration advice."
+- Front-page figures in src/data/facts.ts (€175k, 7 days, 10 years, Schengen) are marked VERIFY. They are indicative. The citizenship note is 7 years for EU and Portuguese-speaking (CPLP) nationals. Do not treat them as confirmed until an official source is stored with them.
+- The timeline value is the phrase "varies by case". Do not replace it with a month count.
+- The incentive-regime name (IFICI) is marked VERIFY. Do not add tax rates.
+
+## Waiting on
+- Official sources for the VERIFY figures before they are described as rules.
+- Real LinkedIn, Instagram and YouTube profile URLs. The footer currently links to those networks' homepages.
+- A real inbox to replace hello@portugalhqaprogram.com, and the name of the specialist who receives enquiries.
+- Lawyer review of the privacy, terms and disclaimer drafts before launch.
+- Owner confirmation before any merge.
+
+## Baseline and target keywords (dated, from Search Console)
+| Page | Keyword | Monthly searches | Baseline position (date) |
+|---|---|---|---|
+| — | — | — | No Search Console data yet |
+
+## Change log
+| Date | Change | Result | PR / SHA |
+|---|---|---|---|
+| 2026-12-11 | First design system, then Cobalt & Cream. Both replaced. | Not merged | — |
+| 2026-12-12 | Magazine restyle: white page, Nunito Sans, home front page, drawer menu. Style guide removed. | Build passed. Not merged. | — |
+| 2026-12-14 | Inner pages and eight insights. Home story links point at the new essays. | Build passed. 22 pages. Link check clean. Not merged. | — |
+| 2026-12-14 | Office address added to the footer, contact page, privacy draft and Organization JSON-LD. | Not merged. | — |
+
+## Open items (in order)
+1. The site has a local commit and is not merged. Owner approval is still needed before a merge.
+2. Social profile URLs, the enquiry inbox, the specialist's name, and official sources for the VERIFY figures are still open.
+3. Legal pages are drafts and are indexable, as requested. They need a lawyer before launch.
+
+## Known exceptions
+- Category labels use #969696, as specified. That grey is below WCAG AA for small text on white.
+- The consultation form validates in the browser, then sends the enquiry through Formcarry.

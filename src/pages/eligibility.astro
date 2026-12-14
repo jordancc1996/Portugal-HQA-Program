@@ -1,0 +1,49 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Accordion from "../components/Accordion.astro";
+import { eligibilityFaqs } from "../data/eligibility";
+
+const description =
+  "Who the HQA route typically suits, the requirements applicants are usually asked to meet, and when a passive investment is a poor match for you.";
+
+const faqLd = {
+  "@type": "FAQPage",
+  mainEntity: eligibilityFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+---
+
+<PageLayout
+  title="Who is eligible"
+  description={description}
+  label="The programme"
+  crumbs={[
+    { name: "The programme", href: "/programme" },
+    { name: "Who is eligible", href: "/eligibility" },
+  ]}
+  jsonLd={[faqLd]}
+>
+  <div class="prose">
+    <p>
+      Eligibility is a fit between your work and a qualifying structure in Portugal. It is not a score you can guess from a headline. The <a href="/programme">HQA residency route</a> is the short account of the programme. This page is the usual test.
+    </p>
+    <h2>Typical requirements</h2>
+    <ul class="quiet-list">
+      <li>A higher-education degree, or proven expertise</li>
+      <li>A qualifying project or role connected to research or innovation</li>
+      <li>A clean criminal record</li>
+      <li>Means of subsistence</li>
+      <li>Health insurance</li>
+      <li>A valid passport</li>
+    </ul>
+    <p>Requirements depend on the programme structure. Confirm them with counsel.</p>
+    <h2>Less likely to suit you if</h2>
+    <p>
+      The route is a weak match if you need no involvement at all. It is also a weak match if you want a fully passive investment and nothing else. That difference is set out in <a href="/insights/hqa-vs-golden-visa">HQA or the Golden Visa</a>. The stages after a fit is confirmed are on <a href="/process">the process page</a>.
+    </p>
+  </div>
+  <Accordion items={eligibilityFaqs} />
+</PageLayout>

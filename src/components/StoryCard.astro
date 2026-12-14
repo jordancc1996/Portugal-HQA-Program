@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  image: string;
+  alt: string;
+  category: string;
+  title: string;
+  href: string;
+}
+
+const { image, alt, category, title, href } = Astro.props;
+---
+
+<a class="story-card" href={href}>
+  <span class="story-card__media">
+    <Image class="fade-img" src={image} alt={alt} width={1200} height={778} loading="lazy" />
+  </span>
+  <span class="story-card__label">{category}</span>
+  <h2 class="story-card__title">{title}</h2>
+</a>

@@ -1,0 +1,162 @@
+---
+import { headerNav, drawerExtra, consultationNav } from "../data/navigation";
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => {
+  if (href.includes("#")) return false;
+  if (href === "/insights") return path === "/insights" || path.startsWith("/insights/");
+  return path === href;
+};
+---
+
+<header class="site-header" data-site-header>
+  <div class="header-bar">
+    <div class="header-left">
+      <button
+        class="icon-btn"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-drawer"
+        aria-label="Open menu"
+      >
+        <span class="burger"></span>
+      </button>
+      <span class="header-rule" aria-hidden="true"></span>
+      <a class="wordmark" href="/">Portugal HQA</a>
+      <nav class="header-nav" aria-label="Primary">
+        {headerNav.map((item) => (
+          <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="header-right">
+      <details class="consult-menu">
+        <summary class="nav-link consult-link">
+          Consultation
+          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" fill="none">
+            <path d="M1.5 3 4 5.5 6.5 3" stroke="currentColor" stroke-width="1"></path>
+          </svg>
+        </summary>
+        <div class="menu-panel">
+          {consultationNav.map((item) => (
+            <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+        </div>
+      </details>
+      <details class="search-menu">
+        <summary class="search-link" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+            <circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </summary>
+        <form class="menu-panel" action="/insights" method="get" role="search">
+          <label class="field__label" for="site-search">Search</label>
+          <input class="field__control" id="site-search" name="q" type="search" />
+        </form>
+      </details>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" data-drawer-overlay hidden></div>
+<aside id="site-drawer" class="drawer" hidden aria-label="Menu">
+  <div class="drawer-top">
+    <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">
+      <span class="burger"></span>
+    </button>
+    <span class="header-rule" aria-hidden="true"></span>
+  </div>
+  <nav class="drawer-links" aria-label="Menu">
+    {headerNav.map((item) => (
+      <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+    ))}
+    {consultationNav.map((item) => (
+      <a class="nav-link" href={item.href}>{item.label}</a>
+    ))}
+  </nav>
+  <div class="drawer-extra">
+    {drawerExtra.map((item) => (
+      <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+    ))}
+  </div>
+</aside>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = document.getElementById("menu-toggle");
+  const drawer = document.getElementById("site-drawer");
+  const overlay = document.querySelector<HTMLElement>("[data-drawer-overlay]");
+  const closeButton = drawer?.querySelector<HTMLButtonElement>("[data-drawer-close]");
+
+  const onScroll = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 0);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const focusable = () => {
+    if (!drawer) return [];
+    return [...drawer.querySelectorAll<HTMLElement>("a[href], button")].filter(
+      (el) => !el.hasAttribute("disabled"),
+    );
+  };
+
+  const setInert = (value: boolean) => {
+    document.querySelectorAll("header, main, footer").forEach((el) => {
+      if (value) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  };
+
+  const closeDrawer = () => {
+    if (!drawer || drawer.hidden) return;
+    drawer.classList.remove("is-open");
+    drawer.hidden = true;
+    if (overlay) overlay.hidden = true;
+    document.documentElement.style.overflow = "";
+    toggle?.setAttribute("aria-expanded", "false");
+    setInert(false);
+    toggle?.focus();
+  };
+
+  const openDrawer = () => {
+    if (!drawer || !overlay) return;
+    drawer.hidden = false;
+    overlay.hidden = false;
+    requestAnimationFrame(() => drawer.classList.add("is-open"));
+    document.documentElement.style.overflow = "hidden";
+    toggle?.setAttribute("aria-expanded", "true");
+    setInert(true);
+    closeButton?.focus();
+  };
+
+  toggle?.addEventListener("click", () => {
+    if (drawer?.hidden) openDrawer();
+    else closeDrawer();
+  });
+  closeButton?.addEventListener("click", closeDrawer);
+  overlay?.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (event) => {
+    if (!drawer || drawer.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDrawer();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusable();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

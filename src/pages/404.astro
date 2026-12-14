@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import Container from "../components/Container.astro";
+import StoryGrid from "../components/StoryGrid.astro";
+import StoryCard from "../components/StoryCard.astro";
+import ConsultationCTA from "../components/ConsultationCTA.astro";
+
+const insights = (await getCollection("insights"))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
+  .slice(0, 2);
+
+const description =
+  "The page you requested is not on this site. Return to the Portugal HQA homepage, or choose one of the latest insights published on this page.";
+---
+
+<BaseLayout
+  title="This page has moved or never existed"
+  documentTitle="This page has moved or never existed | Portugal HQA Program"
+  description={description}
+>
+  <header class="page-plain">
+    <p class="story-card__label">Page not found</p>
+    <h1 class="page-h1">This page has moved or never existed</h1>
+    <div class="center-action">
+      <Button variant="outline" href="/">Back to the homepage</Button>
+    </div>
+  </header>
+  <SectionTitle title="Latest insights" />
+  <Container>
+    <StoryGrid>
+      {
+        insights.map((entry) => (
+          <StoryCard
+            image={entry.data.image}
+            alt={entry.data.imageAlt}
+            category={entry.data.category}
+            title={entry.data.title}
+            href={`/insights/${entry.data.slug}`}
+          />
+        ))
+      }
+    </StoryGrid>
+  </Container>
+  <ConsultationCTA />
+</BaseLayout>

@@ -1,0 +1,185 @@
+---
+import Input from "./Input.astro";
+import Select from "./Select.astro";
+import Textarea from "./Textarea.astro";
+import Checkbox from "./Checkbox.astro";
+import Button from "./Button.astro";
+import { formEndpoint } from "../data/site";
+
+const countries = [
+  ["United States", "US"],
+  ["United Kingdom", "GB"],
+  ["United Arab Emirates", "AE"],
+  ["Canada", "CA"],
+  ["Brazil", "BR"],
+  ["South Africa", "ZA"],
+  ["India", "IN"],
+  ["Singapore", "SG"],
+  ["Hong Kong", "HK"],
+  ["Australia", "AU"],
+].map(([label, value]) => ({ label, value }));
+
+const profiles = [
+  "Founder or entrepreneur",
+  "Investor",
+  "Executive or specialist",
+  "Researcher or academic",
+  "Other",
+].map((label) => ({ label, value: label }));
+
+const ranges = [
+  "Under €250,000",
+  "€250,000–€500,000",
+  "€500,000–€1M",
+  "Above €1M",
+  "Prefer to discuss",
+].map((label) => ({ label, value: label }));
+
+const timeframes = [
+  "Within 6 months",
+  "6–12 months",
+  "12 months or more",
+  "Exploring",
+].map((label) => ({ label, value: label }));
+---
+
+<div class="consult-panel" data-consult-panel>
+  <form id="consultation-form" action={formEndpoint} method="POST" novalidate>
+    <div class="form-stack">
+      <input
+        class="gotcha"
+        type="text"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+      <input type="hidden" name="page" value={Astro.url.pathname} />
+      <div class="form-row">
+        <Input id="full-name" label="Full name" name="name" required autocomplete="name" />
+        <Input id="email" label="Email" name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="form-row">
+        <Input id="phone" label="Phone" name="phone" type="tel" autocomplete="tel" />
+        <Select id="country" label="Country of residence" name="country" required options={countries} />
+      </div>
+      <div class="form-row">
+        <Select id="profile" label="Your profile" name="profile" required options={profiles} />
+        <Select id="investment" label="Investment range" name="investment" options={ranges} />
+      </div>
+      <Select id="timeframe" label="Timeframe" name="timeframe" options={timeframes} />
+      <Textarea id="message" label="Message" name="message" />
+      <Checkbox id="consent" name="consent" required>
+        I agree to be contacted about my enquiry and accept the privacy policy.
+      </Checkbox>
+      <Button variant="dark" type="submit" block>Request consultation</Button>
+      <p class="field__error" id="form-error" hidden>The enquiry could not be sent. Try again.</p>
+    </div>
+  </form>
+  <p class="consult-note">Your details remain confidential. This is not legal advice.</p>
+</div>
+<div class="consult-success" data-consult-success hidden>
+  <h2>Thank you</h2>
+  <p class="consult-lead">We will reply personally within two business days.</p>
+</div>
+
+<script>
+  const form = document.getElementById("consultation-form");
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let valid = true;
+
+      const show = (id: string, message: string) => {
+        const input = document.getElementById(id);
+        const error = document.getElementById(`${id}-error`);
+        if (error) {
+          error.hidden = !message;
+          error.textContent = message;
+        }
+        if (input instanceof HTMLElement) {
+          if (message) input.setAttribute("aria-invalid", "true");
+          else input.removeAttribute("aria-invalid");
+        }
+        if (message) valid = false;
+      };
+
+      const value = (id: string) => {
+        const field = document.getElementById(id);
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLSelectElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          return field.value.trim();
+        }
+        return "";
+      };
+
+      show("full-name", value("full-name") ? "" : "Enter your full name.");
+      const email = value("email");
+      show("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
+      show("country", value("country") ? "" : "Select your country of residence.");
+      show("profile", value("profile") ? "" : "Select your profile.");
+      const consent = document.getElementById("consent");
+      const agreed = consent instanceof HTMLInputElement && consent.checked;
+      show("consent", agreed ? "" : "Confirm that we may contact you about this enquiry.");
+
+      if (!valid) {
+        form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
+        return;
+      }
+
+      const gotcha = form.querySelector("[name='_gotcha']");
+      if (gotcha instanceof HTMLInputElement && gotcha.value.trim()) {
+        showThanks();
+        return;
+      }
+
+      const formError = document.getElementById("form-error");
+      if (formError) formError.hidden = true;
+
+      const data = new FormData(form);
+      fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      })
+        .then(async (res) => {
+          let body: { code?: number; status?: string } | null = null;
+          try {
+            body = await res.json();
+          } catch {
+            body = null;
+          }
+          const ok = res.ok || body?.code === 200 || body?.status === "success";
+          if (ok) showThanks();
+          else if (formError) formError.hidden = false;
+        })
+        .catch(() => {
+          if (formError) formError.hidden = false;
+        });
+    });
+  }
+
+  function showThanks() {
+    document.querySelector<HTMLElement>("[data-consult-intro]")?.setAttribute("hidden", "");
+    document.querySelector<HTMLElement>("[data-consult-panel]")?.setAttribute("hidden", "");
+    const success = document.querySelector<HTMLElement>("[data-consult-success]");
+    if (success) success.hidden = false;
+  }
+</script>
+
+<style>
+  .gotcha {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Facts from "../components/Facts.astro";
+import { daysInPortugal, figuresLine, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
+import { photos } from "../data/photos";
+
+const description =
+  "The HQA residency route for work in technology, research or innovation, and what a residence permit, family reunification and Schengen travel mean.";
+---
+
+<PageLayout
+  title="The HQA residency route"
+  description={description}
+  label="The programme"
+  image={photos.office.wide}
+  imageAlt={photos.office.alt}
+  crumbs={[
+    { name: "The programme", href: "/programme" },
+    { name: "The HQA residency route", href: "/programme" },
+  ]}
+>
+  <div class="prose">
+    <p>
+      HQA means Highly Qualified Activity. It is a Portuguese residence route for people whose work is in technology, research or innovation. The activity is usually connected to a Portuguese university, a research centre, or a certified incubator.
+    </p>
+    <h2>Who it suits</h2>
+    <p>
+      It suits founders after an exit, investors, and senior executives and specialists. It also suits researchers. Families use it when they want an EU base and do not plan to move their whole life at once.
+    </p>
+    <p>
+      The longer account of who it is really for is in <a href="/insights/hqa-explained">what the HQA residency route is</a>. A shorter test sits on <a href="/eligibility">who is eligible</a>.
+    </p>
+    <h2>What it offers</h2>
+    <p>
+      A completed file can lead to a Portuguese residence permit. Family reunification can follow. Travel in the {travelArea} area is part of the practical result. The minimum stay is low beside a full relocation. There is a path towards permanent residence and, later, citizenship.
+    </p>
+    <p>
+      The row below is the only set of figures this page publishes. Read <a href="/process">how the process works</a> for the five stages, or the <a href="/costs-and-tax">costs and tax</a> page for what the capital typically funds.
+    </p>
+  </div>
+  <Fragment slot="wide">
+    <Facts
+      note={figuresLine}
+      items={[
+        { value: startingInvestment, label: "Indicative starting investment" },
+        { value: daysInPortugal, label: "Per year in Portugal" },
+        { value: yearsToCitizenship, label: "To citizenship eligibility" },
+        { value: travelArea, label: "Travel for the family" },
+      ]}
+    />
+  </Fragment>
+</PageLayout>
