@@ -1,34 +1,22 @@
 ---
+import { getEntry, render } from "astro:content";
 import PageLayout from "../layouts/PageLayout.astro";
 
-const description =
-  "How this guide is researched from official Portuguese and AIMA sources, how pages are reviewed, and how to report an error you find in the writing.";
+const page = await getEntry("pages", "editorial-policy");
+if (!page) throw new Error("Missing page: editorial-policy");
+const { Content } = await render(page);
 ---
 
 <PageLayout
-  title="Editorial policy"
-  description={description}
-  label="About"
+  title={page.data.title}
+  description={page.data.description}
+  label={page.data.label}
   crumbs={[
     { name: "About", href: "/about" },
     { name: "Editorial policy", href: "/editorial-policy" },
   ]}
 >
   <div class="prose">
-    <p>
-      Each page is written as a short account of one question. Figures are not invented for the sake of a complete-looking paragraph. If a number appears, it is stored in the site's facts file and marked as indicative until an official source is attached.
-    </p>
-    <h2>Sources</h2>
-    <p>
-      Research starts with official Portuguese government publications, AIMA publications, and the legislation those bodies apply. Practitioners review the reading before a page is treated as current. This site is not itself an official source. The <a href="/disclaimer">disclaimer</a> says what the pages are, and what they are not.
-    </p>
-    <h2>Review</h2>
-    <p>
-      Pages are reviewed when official publications change, and on a standing editorial pass. A fixed public calendar is not set. When a rule moves, the page should say so in plain language, or the figure should come off the page.
-    </p>
-    <h2>Corrections</h2>
-    <p>
-      If you see an error, write through the <a href="/contact">contact page</a>. Name the page and the sentence. A correction is made on the page, not only in a reply. The <a href="/about">about page</a> explains who the guide is for.
-    </p>
+    <Content />
   </div>
 </PageLayout>

@@ -1,3 +1,5 @@
+import { socialLinks } from "./site";
+
 export const headerNav = [
   { label: "The programme", href: "/programme" },
   { label: "Process", href: "/process" },
@@ -9,6 +11,7 @@ export const headerNav = [
 export const footerNav = [
   { label: "About", href: "/about" },
   { label: "Editorial policy", href: "/editorial-policy" },
+  { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
@@ -22,13 +25,10 @@ export const consultationNav = [
 ] as const;
 
 export const drawerExtra = [
+  { label: "News", href: "/news" },
   { label: "Privacy", href: "/privacy" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 /** Profile URLs are not confirmed. These point at the networks until the owner supplies them. */
-export const socialNav = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Instagram", href: "https://www.instagram.com/" },
-  { label: "YouTube", href: "https://www.youtube.com/" },
-] as const;
+export const socialNav = socialLinks;

@@ -1,0 +1,29 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Container from "../components/Container.astro";
+import NewsList from "../components/NewsList.astro";
+import news from "../data/news.json";
+
+const description =
+  "Headlines on Portugal residency, visas and nationality from Portuguese and international media, linked to the original reporting.";
+
+const updated = new Date(news.updated)
+  .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+---
+
+<PageLayout
+  title="Portugal residency news"
+  description={description}
+  label="News"
+  crumbs={[{ name: "News", href: "/news" }]}
+>
+  <div class="prose">
+    <p>Headlines from Portuguese and international media, updated daily. We link to the original reporting.</p>
+  </div>
+  <Fragment slot="wide">
+    <Container>
+      <NewsList items={news.items} />
+      <p class="news-updated">Last updated {updated}</p>
+    </Container>
+  </Fragment>
+</PageLayout>

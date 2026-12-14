@@ -1,0 +1,18 @@
+{
+  "email": "hello@portugalhqaprogram.com",
+  "specialistName": "a vetted Portuguese specialist",
+  "formEndpoint": "https://formcarry.com/s/eh0HQsy966Q",
+  "address": {
+    "street": "Tv. das Pedras Negras 1, 2nd Floor",
+    "postalCode": "1100-404",
+    "city": "Lisboa",
+    "country": "Portugal",
+    "countryCode": "PT",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tv.+das+Pedras+Negras+1,+1100-404+Lisboa,+Portugal"
+  },
+  "socialLinks": [
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/" },
+    { "label": "Instagram", "href": "https://www.instagram.com/" },
+    { "label": "YouTube", "href": "https://www.youtube.com/" }
+  ]
+}

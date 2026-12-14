@@ -1,0 +1,34 @@
+---
+interface Item {
+  title: string;
+  url: string;
+  source: string;
+  published: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+
+const dateLabel = (iso: string) =>
+  new Date(iso)
+    .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+    .toUpperCase();
+---
+
+<ul class="news-list">
+  {
+    items.map((item) => (
+      <li>
+        <span class="news-list__meta">
+          {item.source} · {dateLabel(item.published)}
+        </span>
+        <a class="news-list__title" href={item.url} target="_blank" rel="noopener nofollow">
+          {item.title}
+        </a>
+      </li>
+    ))
+  }
+</ul>

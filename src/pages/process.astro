@@ -1,29 +1,31 @@
 ---
+import { getEntry } from "astro:content";
+import raw from "../content/pages/process.md?raw";
 import PageLayout from "../layouts/PageLayout.astro";
 import Steps from "../components/Steps.astro";
-import { typicalTimeline } from "../data/facts";
-import { photos } from "../data/photos";
+import { proseHtml } from "../lib/prose";
 
-const description =
-  "The HQA path from a private assessment to the residence card, with the usual steps and the documents people are usually asked to have ready.";
+const page = await getEntry("pages", "process");
+if (!page) throw new Error("Missing page: process");
+
+const body = raw.replace(/^---[\s\S]*?---\s*/, "");
+const [before = "", after = ""] = body.split("<!-- steps -->");
+const intro = proseHtml(before);
+const rest = proseHtml(after);
 ---
 
 <PageLayout
-  title="From first call to residence card"
-  description={description}
-  label="Process"
-  image={photos.tram.wide}
-  imageAlt={photos.tram.alt}
+  title={page.data.title}
+  description={page.data.description}
+  label={page.data.label}
+  image={page.data.image}
+  imageAlt={page.data.imageAlt}
   crumbs={[
     { name: "Process", href: "/process" },
     { name: "From first call to residence card", href: "/process" },
   ]}
 >
-  <div class="prose">
-    <p>
-      The path is a sequence, not a single form. It starts with a private reading of your profile and ends when the residence card is issued. The <a href="/programme">programme page</a> says what the route is. This page says how a file moves.
-    </p>
-  </div>
+  <div class="prose" set:html={intro} />
   <Steps
     items={[
       {
@@ -48,24 +50,5 @@ const description =
       },
     ]}
   />
-  <div class="prose">
-    <h2>Typical timeline</h2>
-    <p>
-      From the first call to a residence card, timing {typicalTimeline}. Consulates and AIMA do not share one calendar. A specialist should not promise a date. A narrative version of the same sequence is in <a href="/insights/timeline">a realistic timeline</a>.
-    </p>
-    <h2>Documents you will usually need</h2>
-    <ul class="quiet-list">
-      <li>A valid passport</li>
-      <li>A criminal record certificate</li>
-      <li>Proof of means of subsistence</li>
-      <li>Health insurance</li>
-      <li>A degree, or evidence of expertise</li>
-      <li>A description of the qualifying project or role</li>
-      <li>Civil documents for family members, if they apply with you</li>
-      <li>Photographs to the consulate's specification</li>
-    </ul>
-    <p>
-      The consulate confirms the exact list for your post. Fees, which are separate from these papers, are discussed on <a href="/costs-and-tax">costs and tax</a>. Who can be included is on <a href="/families">your family</a>.
-    </p>
-  </div>
+  <div class="prose" set:html={rest} />
 </PageLayout>

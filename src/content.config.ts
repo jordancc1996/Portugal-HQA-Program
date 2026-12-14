@@ -6,8 +6,17 @@ const insights = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/insights" }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
-    category: z.string(),
+    description: z.string().max(160),
+    category: z.enum([
+      "Programme",
+      "Comparison",
+      "Process",
+      "Families",
+      "Tax",
+      "Living",
+      "Investment",
+      "Citizenship",
+    ]),
     image: z.string(),
     imageAlt: z.string(),
     readTime: z.string(),
@@ -19,4 +28,15 @@ const insights = defineCollection({
   }),
 });
 
-export const collections = { insights };
+const pages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    label: z.string(),
+    description: z.string().max(160),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+  }),
+});
+
+export const collections = { insights, pages };

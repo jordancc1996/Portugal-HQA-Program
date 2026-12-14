@@ -1,7 +1,7 @@
 import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 
-const dist = path.resolve("dist");
+const dist = path.resolve("dist/client");
 
 async function htmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -45,6 +45,7 @@ for (const file of files) {
     if (href.startsWith("//")) continue;
     const pathname = href.split("#")[0].split("?")[0];
     if (!pathname || pathname === "/") continue;
+    if (pathname === "/keystatic" || pathname.startsWith("/keystatic/") || pathname.startsWith("/api/keystatic")) continue;
     const found = await Promise.all(candidates(pathname).map((item) => exists(item)));
     if (!found.some(Boolean)) {
       broken.push(`${path.relative(dist, file)} -> ${href}`);

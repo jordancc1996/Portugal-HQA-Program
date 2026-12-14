@@ -1,24 +1,21 @@
 ---
+import { getEntry, render } from "astro:content";
 import PageLayout from "../layouts/PageLayout.astro";
 import { specialistLabel } from "../data/site";
 
-const description =
-  "An independent guide to Portugal's HQA residence route for founders, investors and families. It is not a government site and not a law firm.";
+const page = await getEntry("pages", "about");
+if (!page) throw new Error("Missing page: about");
+const { Content } = await render(page);
 ---
 
 <PageLayout
-  title="About this guide"
-  description={description}
-  label="About"
+  title={page.data.title}
+  description={page.data.description}
+  label={page.data.label}
   crumbs={[{ name: "About", href: "/about" }]}
 >
   <div class="prose">
-    <p>
-      This guide is for high-net-worth individuals, founders and families who want a clear account of one Portuguese residence route. It exists so that the first reading can happen in private, before anyone books a call.
-    </p>
-    <p>
-      portugalhqaprogram.com is an independent information resource. It is not a government site. It is not a law firm. It does not provide legal, tax or immigration advice. How the pages are checked is set out in the <a href="/editorial-policy">editorial policy</a>.
-    </p>
+    <Content />
     <p>
       A consultation request is passed to {specialistLabel}. The reply is a personal view of whether HQA is worth a proper file, not a decision on your case. You can <a href="/contact">send that request</a> from the contact page, or start with <a href="/programme">the programme</a> if you are still reading.
     </p>

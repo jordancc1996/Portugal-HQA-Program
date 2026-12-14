@@ -1,18 +1,18 @@
 ---
+import { getEntry, render } from "astro:content";
 import PageLayout from "../layouts/PageLayout.astro";
-import { incentiveRegime, startingInvestment } from "../data/facts";
-import { photos } from "../data/photos";
 
-const description =
-  "What HQA capital typically funds, how professional and government fees vary by case, and a short neutral note on tax for new Portuguese residents.";
+const page = await getEntry("pages", "costs-and-tax");
+if (!page) throw new Error("Missing page: costs-and-tax");
+const { Content } = await render(page);
 ---
 
 <PageLayout
-  title="Costs and taxation"
-  description={description}
-  label="Costs & tax"
-  image={photos.porto.wide}
-  imageAlt={photos.porto.alt}
+  title={page.data.title}
+  description={page.data.description}
+  label={page.data.label}
+  image={page.data.image}
+  imageAlt={page.data.imageAlt}
   crumbs={[
     { name: "Costs & tax", href: "/costs-and-tax" },
     { name: "Costs and taxation", href: "/costs-and-tax" },
@@ -20,23 +20,6 @@ const description =
   figures
 >
   <div class="prose">
-    <h2>The investment</h2>
-    <p>
-      HQA capital typically funds a research or innovation project. It is tied to that activity, usually through a Portuguese university, research centre or certified incubator. The indicative starting investment published here is {startingInvestment}.
-    </p>
-    <p>
-      Where that capital goes, and what you receive in return, is the subject of <a href="/insights/where-the-capital-goes">where HQA capital actually goes</a>. The route itself is summarised on <a href="/programme">the programme page</a>.
-    </p>
-    <h2>Professional and government fees</h2>
-    <p>
-      Professional fees and government charges vary by case. This site does not publish a fee schedule. A specialist can separate counsel fees, consular charges and project costs once your file is real.
-    </p>
-    <h2>Tax as a new resident</h2>
-    <p>
-      Tax residency in Portugal depends on time spent in the country and on your ties to it. A residence permit does not, by itself, answer the tax question. People moving to Portugal often ask about {incentiveRegime}.
-    </p>
-    <p>
-      Whether that regime applies is a question for a Portuguese tax adviser. This page does not set out rates. A plain-language account is in <a href="/insights/tax-for-new-residents">Portugal's tax landscape for new residents</a>.
-    </p>
+    <Content />
   </div>
 </PageLayout>

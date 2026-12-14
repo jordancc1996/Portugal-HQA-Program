@@ -1,0 +1,33 @@
+# CMS
+
+Keystatic edits the files in this repository. Locally it writes them on disk. In production it commits them to GitHub.
+
+## Open it locally
+
+1. From the project folder, run `npm run dev`.
+2. Open http://127.0.0.1:4321/keystatic.
+
+Keystatic forces the dev server onto `127.0.0.1`. Use that host, not `localhost`, if the admin page does not load.
+
+Local storage is on while `import.meta.env.PROD` is false. Saving in the admin updates the file in the repo. The public pages are still static: refresh the page you changed to see it.
+
+## What each section edits
+
+- **Key figures** edits `src/data/facts.json`. The site still reads those values through `src/data/facts.ts`, so the home Facts row and the other pages that import the constants pick up the change. Each field says to confirm the figure with Portuguese counsel before changing it. A sentence on a page that quotes a figure in its own paragraphs is part of that page's copy. Change the sentence on the page as well if the figure changes.
+- **Site settings** edits `src/data/site.json`: the enquiry email, the specialist name, the Formcarry endpoint, the office address, and the social links. `src/data/site.ts` re-exports them. The footer disclaimer is not in this form. It stays in `site.ts`.
+- **Insights** edits the essays in `src/content/insights`. The files stay `.md`. The title, description, category, image, alt text, read time, and updated date are the frontmatter. The body is the markdown under it.
+- **Pages** edits the body copy of `/programme`, `/eligibility`, `/process`, `/costs-and-tax`, `/families`, `/about`, and `/editorial-policy` in `src/content/pages`. The page layout, the Facts row, the process steps, and the eligibility accordion stay in the `.astro` files.
+
+`/keystatic` and `/api/keystatic` are not in the sitemap. `robots.txt` disallows both. The admin response adds `noindex`.
+
+## Production GitHub setup
+
+`git remote get-url origin` did not return an owner. This repository has no remote named `origin`, so `keystatic.config.ts` still has `owner: "GITHUB_OWNER"`.
+
+1. Create a GitHub repository named `portugalhqaprogram` and push this project to it.
+2. Replace `GITHUB_OWNER` in `keystatic.config.ts` with the GitHub user or organisation that owns that repository.
+3. Install the Keystatic GitHub App on that repository: https://github.com/apps/keystatic. Give it access to the repository contents.
+4. Deploy the site on Vercel. The `@astrojs/vercel` adapter is already configured. Public pages stay prerendered. Only the Keystatic admin and its API routes run on the server.
+5. Open `https://portugalhqaprogram.com/keystatic` and sign in with GitHub. Saving there commits to the repository. Vercel deploys that commit in the usual way.
+
+The daily news job is separate. `.github/workflows/refresh-news.yml` runs at 06:00 UTC, commits `src/data/news.json` when it changed, and pushes. That push is what deploys the new headlines.

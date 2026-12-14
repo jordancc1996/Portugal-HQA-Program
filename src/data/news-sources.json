@@ -1,0 +1,14 @@
+[
+  {
+    "name": "The Portugal News",
+    "url": "https://www.theportugalnews.com/rss"
+  },
+  {
+    "name": "Portugal Resident",
+    "url": "https://www.portugalresident.com/feed/"
+  },
+  {
+    "name": "Google News",
+    "url": "https://news.google.com/rss/search?q=Portugal+(residency+OR+%22golden+visa%22+OR+AIMA+OR+%22nationality+law%22+OR+%22HQA+visa%22+OR+IFICI)&hl=en&gl=PT&ceid=PT:en"
+  }
+]

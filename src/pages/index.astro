@@ -11,6 +11,8 @@ import Steps from "../components/Steps.astro";
 import Accordion from "../components/Accordion.astro";
 import Button from "../components/Button.astro";
 import ConsultationForm from "../components/ConsultationForm.astro";
+import NewsList from "../components/NewsList.astro";
+import news from "../data/news.json";
 import { daysInPortugal, factsNote, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
 import { faqs } from "../data/faq";
 import { photos } from "../data/photos";
@@ -164,6 +166,20 @@ const faqLd = {
       />
     </StoryGrid>
   </Container>
+
+  {
+    news.items.length > 0 && (
+      <div>
+        <SectionTitle title="Latest news" />
+        <Container>
+          <NewsList items={news.items.slice(0, 5)} />
+          <p class="news-all">
+            <Button variant="outline" href="/news">All news</Button>
+          </p>
+        </Container>
+      </div>
+    )
+  }
 
   <div id="questions">
     <SectionTitle title="Questions" />

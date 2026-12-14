@@ -1219,6 +1219,76 @@ select.field__control {
   text-underline-offset: 4px;
 }
 
+.prose ul:not(.compare) {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.prose ul:not(.compare) li {
+  border-top: 1px solid var(--color-line);
+  padding: 14px 0;
+  color: var(--color-text);
+}
+
+.prose ul:not(.compare) li:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-list li {
+  border-top: 1px solid var(--color-line);
+  padding: 18px 0;
+}
+
+.news-list li:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.news-list__meta {
+  display: block;
+  color: var(--color-grey);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.news-list__title {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 150ms ease-out;
+}
+
+.news-list__title:hover {
+  opacity: 0.7;
+}
+
+.news-all {
+  margin: 32px 0 0;
+  text-align: center;
+}
+
+.news-updated {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--color-grey);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
 .quiet-list {
   list-style: none;
   margin: 0 0 16px;
