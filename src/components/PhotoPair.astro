@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { Photo } from "../data/photos";
 
 interface Props {
@@ -13,24 +13,26 @@ const frame = (photo: Photo) => photo.objectPosition;
 
 <div class="photo-pair">
   <div class="photo__frame">
-    <Image
+    <Picture
       src={left.image}
       alt={left.alt}
+      formats={["avif", "webp"]}
+      fallbackFormat="webp"
       widths={[640, 960, 1280, 1920]}
       sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
-      format="avif"
       quality={30}
       loading="lazy"
       style={frame(left) ? `object-position: ${frame(left)}` : undefined}
     />
   </div>
   <div class="photo__frame">
-    <Image
+    <Picture
       src={right.image}
       alt={right.alt}
+      formats={["avif", "webp"]}
+      fallbackFormat="webp"
       widths={[640, 960, 1280, 1920]}
       sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
-      format="avif"
       quality={30}
       loading="lazy"
       style={frame(right) ? `object-position: ${frame(right)}` : undefined}

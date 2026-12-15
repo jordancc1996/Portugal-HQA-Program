@@ -1464,6 +1464,7 @@ select.field__control {
 
 .hero__media picture,
 .band__media picture,
+.story-card__media picture,
 .photo__frame picture {
   display: block;
   width: 100%;
