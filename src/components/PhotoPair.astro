@@ -18,8 +18,8 @@ const frame = (photo: Photo) => photo.objectPosition;
       alt={left.alt}
       widths={[640, 960, 1280, 1920]}
       sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
-      format="webp"
-      quality={80}
+      format="avif"
+      quality={30}
       loading="lazy"
       style={frame(left) ? `object-position: ${frame(left)}` : undefined}
     />
@@ -30,8 +30,8 @@ const frame = (photo: Photo) => photo.objectPosition;
       alt={right.alt}
       widths={[640, 960, 1280, 1920]}
       sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
-      format="webp"
-      quality={80}
+      format="avif"
+      quality={30}
       loading="lazy"
       style={frame(right) ? `object-position: ${frame(right)}` : undefined}
     />

@@ -17,10 +17,13 @@ import news from "../data/news.json";
 import { daysInPortugal, factsNote, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
 import { faqs } from "../data/faq";
 import { photoFromKey, photos } from "../data/photos";
+import { socialImage } from "../lib/social-image";
 
 const insightPhoto = Object.fromEntries(
   (await getCollection("insights")).map((entry) => [entry.data.slug, photoFromKey(entry.data.image)]),
 );
+
+const social = await socialImage(photos.lisbonSkylineAlfama.image);
 
 const description =
   "An independent guide to the Portugal HQA visa: eligibility, indicative investment, the application process, and how it compares with the Golden Visa.";
@@ -42,7 +45,7 @@ const faqLd = {
   title="Portugal HQA Visa"
   documentTitle="Portugal HQA Visa | Independent Guide for Investors and Families"
   description={description}
-  image={photos.lisbonSkylineAlfama.image.src}
+  image={social.src}
   jsonLd={[faqLd]}
 >
   <Hero

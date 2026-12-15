@@ -4,6 +4,7 @@ import PageLayout from "../../layouts/PageLayout.astro";
 import Prose from "../../components/Prose.astro";
 import InsightPhoto from "../../components/InsightPhoto.astro";
 import { photoFromKey } from "../../data/photos";
+import { socialImage } from "../../lib/social-image";
 import { splitAtHeadings } from "../../lib/split-markdown";
 import Container from "../../components/Container.astro";
 import StoryGrid from "../../components/StoryGrid.astro";
@@ -35,6 +36,7 @@ const rawFiles = import.meta.glob("../../content/insights/*.md", {
 const raw = Object.entries(rawFiles).find(([path]) => path.endsWith(`/${entry.data.slug}.md`))?.[1] ?? "";
 const { preamble, sections } = splitAtHeadings(raw);
 const cover = photoFromKey(entry.data.image);
+const social = await socialImage(cover.image);
 const others = (await getCollection("insights"))
   .filter((item) => item.data.slug !== entry.data.slug)
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
@@ -55,7 +57,7 @@ const articleLd = {
   "@type": "Article",
   headline: entry.data.title,
   description: entry.data.description,
-  image: new URL(cover.image.src, Astro.site).href,
+  image: new URL(social.src, Astro.site).href,
   dateModified: entry.data.updated.toISOString(),
   publisher: {
     "@type": "Organization",

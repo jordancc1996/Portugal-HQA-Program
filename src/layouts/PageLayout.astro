@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { socialImage } from "../lib/social-image";
 import BaseLayout from "./BaseLayout.astro";
 import ConsultationCTA from "../components/ConsultationCTA.astro";
 import { figuresLine } from "../data/facts";
@@ -36,6 +37,7 @@ const {
   jsonLd = [],
 } = Astro.props;
 
+const social = image ? await socialImage(image) : undefined;
 const trail = [{ name: "Home", href: "/" }, ...crumbs];
 const breadcrumbLd = {
   "@type": "BreadcrumbList",
@@ -52,7 +54,7 @@ const breadcrumbLd = {
   title={title}
   documentTitle={`${title} | Portugal HQA Program`}
   description={description}
-  image={image?.src}
+  image={social?.src}
   jsonLd={[breadcrumbLd, ...jsonLd]}
 >
   {
@@ -63,10 +65,10 @@ const breadcrumbLd = {
             class="fade-img"
             src={image}
             alt={imageAlt}
-            widths={[640, 960, 1280, 1920]}
+            widths={[640, 960, 1280, 1920, 2400]}
             sizes="100vw"
-            format="webp"
-            quality={80}
+            format="avif"
+            quality={30}
             loading="eager"
             fetchpriority="high"
             style={objectPosition ? `object-position: ${objectPosition}` : undefined}

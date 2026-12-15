@@ -18,6 +18,7 @@ const sizes =
     : size === "wide"
       ? "(min-width: 938px) 890px, calc(100vw - 48px)"
       : "(min-width: 688px) 640px, calc(100vw - 48px)";
+const widths = size === "full" ? [640, 960, 1280, 1920, 2400] : [640, 960, 1280, 1920];
 ---
 
 <figure class:list={["photo", `photo--${size}`, `photo--${ratio.replace(":", "-")}`]}>
@@ -25,10 +26,10 @@ const sizes =
     <Image
       src={photo.image}
       alt={photo.alt}
-      widths={[640, 960, 1280, 1920]}
+      widths={widths}
       sizes={sizes}
-      format="webp"
-      quality={80}
+      format="avif"
+      quality={30}
       loading="lazy"
       style={position ? `object-position: ${position}` : undefined}
     />
