@@ -2,8 +2,8 @@
 title: "HQA or the Golden Visa: how the two routes differ in 2026"
 description: "How the HQA route and the Golden Visa differ in purpose, stay and citizenship, using only figures this site is willing to publish in plain terms."
 category: Comparison
-image: "https://images.unsplash.com/photo-1754304961742-01e4b08e51b9?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A tiled facade with windows and balconies"
+image: lisbon25AbrilBridgeSunset
+imageAlt: "The 25 de Abril bridge at sunset in Lisbon"
 readTime: "6 min read"
 updated: 2026-12-02
 slug: hqa-vs-golden-visa

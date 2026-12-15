@@ -1,25 +1,38 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
+import raw from "../content/pages/costs-and-tax.md?raw";
 import PageLayout from "../layouts/PageLayout.astro";
+import Prose from "../components/Prose.astro";
+import PhotoFigure from "../components/PhotoFigure.astro";
+import { photos } from "../data/photos";
+import { splitAtHeadings } from "../lib/split-markdown";
 
 const page = await getEntry("pages", "costs-and-tax");
 if (!page) throw new Error("Missing page: costs-and-tax");
-const { Content } = await render(page);
+const { preamble, sections } = splitAtHeadings(raw);
+const header = photos.portoDomLuisBridgeSunset;
 ---
 
 <PageLayout
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
-  image={page.data.image}
-  imageAlt={page.data.imageAlt}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[
     { name: "Costs & tax", href: "/costs-and-tax" },
     { name: "Costs and taxation", href: "/costs-and-tax" },
   ]}
   figures
 >
-  <div class="prose">
-    <Content />
-  </div>
+  <Prose markdown={preamble} />
+  {
+    sections.map((section) => (
+      <>
+        <Prose markdown={`## ${section.title}\n\n${section.text}`} />
+        {section.title === "The investment" && <PhotoFigure photo={photos.portoRibeiraBridgeArch} size="wide" />}
+      </>
+    ))
+  }
 </PageLayout>

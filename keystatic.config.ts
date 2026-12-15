@@ -90,8 +90,14 @@ export default config({
           options: categories,
           defaultValue: "Programme",
         }),
-        image: fields.text({ label: "Image" }),
-        imageAlt: fields.text({ label: "Image alt" }),
+        image: fields.text({
+          label: "Image",
+          description: "Photo key from src/data/photos.ts, such as lisbonSkylineAlfama. Not a file path.",
+        }),
+        imageAlt: fields.text({
+          label: "Image alt",
+          description: "Kept beside the photo key. The page shows the alt text stored in photos.ts.",
+        }),
         readTime: fields.text({ label: "Read time" }),
         updated: fields.date({ label: "Updated", validation: { isRequired: true } }),
         body: fields.markdoc({ label: "Body", extension: "md" }),

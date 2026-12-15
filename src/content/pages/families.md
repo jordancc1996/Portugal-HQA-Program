@@ -2,8 +2,6 @@
 title: "Your family, included"
 label: "Families"
 description: "How a spouse, children and, in some cases, parents join an HQA applicant, with a short note on schools, healthcare and daily life in Portugal."
-image: "https://images.unsplash.com/photo-1778097925469-4f7c7a65c784?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A sunny cityscape of white buildings and red roofs"
 ---
 
 The route is rarely a plan for one person. A spouse or partner, minor children, dependent adult children in education, and dependent parents in some cases, can be part of the same file. Who qualifies depends on the rules in force and on the documents.

@@ -2,8 +2,6 @@
 title: "From first call to residence card"
 label: "Process"
 description: "The HQA path from a private assessment to the residence card, with the usual steps and the documents people are usually asked to have ready."
-image: "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A yellow tram on a street in Lisbon"
 ---
 
 The path is a sequence, not a single form. It starts with a private reading of your profile and ends when the residence card is issued. The [programme page](/programme) says what the route is. This page says how a file moves.

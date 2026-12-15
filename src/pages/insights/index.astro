@@ -4,6 +4,9 @@ import PageLayout from "../../layouts/PageLayout.astro";
 import Container from "../../components/Container.astro";
 import StoryGrid from "../../components/StoryGrid.astro";
 import StoryCard from "../../components/StoryCard.astro";
+import { photoFromKey, photos } from "../../data/photos";
+
+const header = photos.douroValleyRiver;
 
 const description =
   "Considered reading on the Portugal HQA route: the programme, the Golden Visa comparison, tax, families, living in Portugal, and citizenship.";
@@ -29,6 +32,9 @@ const insights = (await getCollection("insights")).sort(
   title="Considered reading"
   description={description}
   label="Insights"
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[{ name: "Insights", href: "/insights" }]}
 >
   <div class="prose">
@@ -59,8 +65,9 @@ const insights = (await getCollection("insights")).sort(
               data-description={entry.data.description}
             >
               <StoryCard
-                image={entry.data.image}
-                alt={entry.data.imageAlt}
+                image={photoFromKey(entry.data.image).image}
+                alt={photoFromKey(entry.data.image).alt}
+                objectPosition={photoFromKey(entry.data.image).objectPosition}
                 category={entry.data.category}
                 title={entry.data.title}
                 href={`/insights/${entry.data.slug}`}

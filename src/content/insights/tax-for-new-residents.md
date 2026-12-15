@@ -2,8 +2,8 @@
 title: "Portugal's tax landscape for new residents, explained simply"
 description: "A plain account of tax residency for people newly arrived in Portugal, and why a residence permit alone does not settle the tax question for a household."
 category: Tax
-image: "https://images.unsplash.com/photo-1722095202220-8bb3b7d3c9f4?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "The Douro in Porto, with buildings on the hill"
+image: portoDomLuisBridgeSunset
+imageAlt: "The Dom Luís I bridge and the Douro at sunset in Porto"
 readTime: "6 min read"
 updated: 2026-12-06
 slug: tax-for-new-residents

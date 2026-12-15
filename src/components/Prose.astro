@@ -1,0 +1,12 @@
+---
+import { proseHtml } from "../lib/prose";
+
+interface Props {
+  markdown: string;
+}
+
+const { markdown } = Astro.props;
+const html = markdown.trim() ? proseHtml(markdown) : "";
+---
+
+{html && <div class="prose" set:html={html} />}

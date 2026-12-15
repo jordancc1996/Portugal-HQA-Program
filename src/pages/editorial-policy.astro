@@ -1,6 +1,9 @@
 ---
 import { getEntry, render } from "astro:content";
 import PageLayout from "../layouts/PageLayout.astro";
+import { photos } from "../data/photos";
+
+const header = photos.historicLectureTheatreBw;
 
 const page = await getEntry("pages", "editorial-policy");
 if (!page) throw new Error("Missing page: editorial-policy");
@@ -11,6 +14,9 @@ const { Content } = await render(page);
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[
     { name: "About", href: "/about" },
     { name: "Editorial policy", href: "/editorial-policy" },

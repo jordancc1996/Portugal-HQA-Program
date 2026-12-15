@@ -2,8 +2,8 @@
 title: "From residence to a Portuguese passport: what to expect"
 description: "What to expect between a Portuguese residence card and citizenship, including the year count published here and the revision of nationality rules."
 category: Citizenship
-image: "https://images.unsplash.com/photo-1778653738056-fb3af10a840f?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A palace on a wooded cliff"
+image: douroValleyRiver
+imageAlt: "Terraced vineyards along the Douro river in the Douro Valley"
 readTime: "7 min read"
 updated: 2026-12-14
 slug: residence-to-citizenship

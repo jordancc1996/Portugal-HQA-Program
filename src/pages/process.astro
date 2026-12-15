@@ -3,29 +3,33 @@ import { getEntry } from "astro:content";
 import raw from "../content/pages/process.md?raw";
 import PageLayout from "../layouts/PageLayout.astro";
 import Steps from "../components/Steps.astro";
-import { proseHtml } from "../lib/prose";
+import Prose from "../components/Prose.astro";
+import PhotoFigure from "../components/PhotoFigure.astro";
+import { photos } from "../data/photos";
+import { splitAtHeadings } from "../lib/split-markdown";
 
 const page = await getEntry("pages", "process");
 if (!page) throw new Error("Missing page: process");
 
 const body = raw.replace(/^---[\s\S]*?---\s*/, "");
 const [before = "", after = ""] = body.split("<!-- steps -->");
-const intro = proseHtml(before);
-const rest = proseHtml(after);
+const { sections } = splitAtHeadings(after);
+const header = photos.coimbraUniversityDusk;
 ---
 
 <PageLayout
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
-  image={page.data.image}
-  imageAlt={page.data.imageAlt}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[
     { name: "Process", href: "/process" },
     { name: "From first call to residence card", href: "/process" },
   ]}
 >
-  <div class="prose" set:html={intro} />
+  <Prose markdown={before} />
   <Steps
     items={[
       {
@@ -50,5 +54,15 @@ const rest = proseHtml(after);
       },
     ]}
   />
-  <div class="prose" set:html={rest} />
+  <PhotoFigure photo={photos.lisbonEstrelaGarden} size="wide" />
+  {
+    sections.map((section) => (
+      <>
+        <Prose markdown={`## ${section.title}\n\n${section.text}`} />
+        {section.title === "Documents you will usually need" && (
+          <PhotoFigure photo={photos.monsarazWhitewashedStreet} size="column" ratio="4:5" />
+        )}
+      </>
+    ))
+  }
 </PageLayout>

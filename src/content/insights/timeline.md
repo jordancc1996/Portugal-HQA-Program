@@ -2,8 +2,8 @@
 title: "A realistic timeline from first call to residence card"
 description: "What happens between the first private call and a Portuguese residence card, and why this site will not invent a month count for the waiting period."
 category: Process
-image: "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A yellow tram on a street in Lisbon"
+image: lisbonStreetRiverView
+imageAlt: "A steep street in Lisbon with the river at the end of the view"
 readTime: "6 min read"
 updated: 2026-12-10
 slug: timeline

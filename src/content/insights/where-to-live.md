@@ -2,8 +2,8 @@
 title: "Lisbon, Cascais or Comporta: where international families settle"
 description: "A calm comparison of Lisbon, Cascais and Comporta for international families, without pretending a residence permit chooses a family address."
 category: Living
-image: "https://images.unsplash.com/photo-1587973878097-ef3aabd5eeaa?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "Boats and buildings along the seafront"
+image: cascaisBayBoats
+imageAlt: "Fishing boats in Cascais bay"
 readTime: "6 min read"
 updated: 2026-12-08
 slug: where-to-live

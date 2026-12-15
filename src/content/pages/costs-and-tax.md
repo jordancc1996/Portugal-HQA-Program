@@ -2,8 +2,6 @@
 title: "Costs and taxation"
 label: "Costs & tax"
 description: "What HQA capital typically funds, how professional and government fees vary by case, and a short neutral note on tax for new Portuguese residents."
-image: "https://images.unsplash.com/photo-1722095202220-8bb3b7d3c9f4?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "The Douro in Porto, with buildings on the hill"
 ---
 
 ## The investment

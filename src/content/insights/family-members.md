@@ -2,8 +2,8 @@
 title: "Bringing your spouse, children and parents to Portugal"
 description: "Who can usually join an HQA applicant, how family reunification follows the residence card, and what schools and healthcare in Portugal do not decide."
 category: Families
-image: "https://images.unsplash.com/photo-1778097925469-4f7c7a65c784?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A sunny cityscape of white buildings and red roofs"
+image: faroRiaFormosaRooftops
+imageAlt: "Rooftops in Faro with the Ria Formosa lagoon beyond"
 readTime: "6 min read"
 updated: 2026-12-04
 slug: family-members

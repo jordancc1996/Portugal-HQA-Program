@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import type { Photo } from "../data/photos";
+
+interface Props {
+  left: Photo;
+  right: Photo;
+}
+
+const { left, right } = Astro.props;
+const frame = (photo: Photo) => photo.objectPosition;
+---
+
+<div class="photo-pair">
+  <div class="photo__frame">
+    <Image
+      src={left.image}
+      alt={left.alt}
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
+      format="webp"
+      quality={80}
+      loading="lazy"
+      style={frame(left) ? `object-position: ${frame(left)}` : undefined}
+    />
+  </div>
+  <div class="photo__frame">
+    <Image
+      src={right.image}
+      alt={right.alt}
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 768px) 433px, calc(100vw - 48px)"
+      format="webp"
+      quality={80}
+      loading="lazy"
+      style={frame(right) ? `object-position: ${frame(right)}` : undefined}
+    />
+  </div>
+</div>

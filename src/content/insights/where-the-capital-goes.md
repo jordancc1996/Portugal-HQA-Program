@@ -2,8 +2,8 @@
 title: "Where HQA capital actually goes, and what you get back"
 description: "Where HQA capital typically goes, what a qualifying research project is for, and the honest limit on what an applicant can expect in return."
 category: Investment
-image: "https://images.unsplash.com/photo-1697813586196-aa251d154f58?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A tall building with statues along the front"
+image: coimbraUniversityCourtyard
+imageAlt: "The courtyard of Paço das Escolas at the University of Coimbra"
 readTime: "6 min read"
 updated: 2026-12-12
 slug: where-the-capital-goes

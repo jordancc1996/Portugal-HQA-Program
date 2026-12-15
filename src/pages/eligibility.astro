@@ -1,12 +1,18 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
+import raw from "../content/pages/eligibility.md?raw";
 import PageLayout from "../layouts/PageLayout.astro";
 import Accordion from "../components/Accordion.astro";
+import Prose from "../components/Prose.astro";
+import PhotoPair from "../components/PhotoPair.astro";
 import { eligibilityFaqs } from "../data/eligibility";
+import { photos } from "../data/photos";
+import { splitAtHeadings } from "../lib/split-markdown";
 
 const page = await getEntry("pages", "eligibility");
 if (!page) throw new Error("Missing page: eligibility");
-const { Content } = await render(page);
+const { preamble, sections } = splitAtHeadings(raw);
+const header = photos.lisbonStreetRiverView;
 
 const faqLd = {
   "@type": "FAQPage",
@@ -22,14 +28,25 @@ const faqLd = {
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[
     { name: "The programme", href: "/programme" },
     { name: "Who is eligible", href: "/eligibility" },
   ]}
   jsonLd={[faqLd]}
 >
-  <div class="prose">
-    <Content />
-  </div>
+  <Prose markdown={preamble} />
+  {
+    sections.map((section) => (
+      <>
+        <Prose markdown={`## ${section.title}\n\n${section.text}`} />
+        {section.title === "Typical requirements" && (
+          <PhotoPair left={photos.coimbraUniversityDusk} right={photos.lisbonEstufaFriaGreenhouse} />
+        )}
+      </>
+    ))
+  }
   <Accordion items={eligibilityFaqs} />
 </PageLayout>

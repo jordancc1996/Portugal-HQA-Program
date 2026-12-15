@@ -6,6 +6,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 import Container from "../components/Container.astro";
 import StoryGrid from "../components/StoryGrid.astro";
 import StoryCard from "../components/StoryCard.astro";
+import { photoFromKey } from "../data/photos";
 import ConsultationCTA from "../components/ConsultationCTA.astro";
 
 const insights = (await getCollection("insights"))
@@ -34,8 +35,9 @@ const description =
       {
         insights.map((entry) => (
           <StoryCard
-            image={entry.data.image}
-            alt={entry.data.imageAlt}
+            image={photoFromKey(entry.data.image).image}
+            alt={photoFromKey(entry.data.image).alt}
+            objectPosition={photoFromKey(entry.data.image).objectPosition}
             category={entry.data.category}
             title={entry.data.title}
             href={`/insights/${entry.data.slug}`}

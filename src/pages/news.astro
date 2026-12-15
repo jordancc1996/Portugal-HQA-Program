@@ -3,6 +3,9 @@ import PageLayout from "../layouts/PageLayout.astro";
 import Container from "../components/Container.astro";
 import NewsList from "../components/NewsList.astro";
 import news from "../data/news.json";
+import { photos } from "../data/photos";
+
+const header = photos.portoDomLuisBridgeSunset;
 
 const description =
   "Headlines on Portugal residency, visas and nationality from Portuguese and international media, linked to the original reporting.";
@@ -15,6 +18,9 @@ const updated = new Date(news.updated)
   title="Portugal residency news"
   description={description}
   label="News"
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[{ name: "News", href: "/news" }]}
 >
   <div class="prose">

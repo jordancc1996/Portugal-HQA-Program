@@ -2,8 +2,8 @@
 title: "What the HQA residency route is, and who it is really for"
 description: "What the HQA residency route in Portugal is, who it is really for, and which founders, investors and families should consider another route."
 category: Programme
-image: "https://images.unsplash.com/photo-1634135000427-3aef28e61a24?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A view of the water from a building"
+image: lisbonBelemTower
+imageAlt: "Belém Tower in Lisbon, seen from the shore"
 readTime: "6 min read"
 updated: 2026-12-01
 slug: hqa-explained

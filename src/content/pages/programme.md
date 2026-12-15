@@ -2,8 +2,6 @@
 title: "The HQA residency route"
 label: "The programme"
 description: "The HQA residency route for work in technology, research or innovation, and what a residence permit, family reunification and Schengen travel mean."
-image: "https://images.unsplash.com/photo-1634135000427-3aef28e61a24?auto=format&fit=crop&w=2000&q=80"
-imageAlt: "A view of the water from a building"
 ---
 
 HQA means Highly Qualified Activity. It is a Portuguese residence route for people whose work is in technology, research or innovation. The activity is usually connected to a Portuguese university, a research centre, or a certified incubator.

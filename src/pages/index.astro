@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/Container.astro";
 import Hero from "../components/Hero.astro";
@@ -15,7 +16,11 @@ import NewsList from "../components/NewsList.astro";
 import news from "../data/news.json";
 import { daysInPortugal, factsNote, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
 import { faqs } from "../data/faq";
-import { photos } from "../data/photos";
+import { photoFromKey, photos } from "../data/photos";
+
+const insightPhoto = Object.fromEntries(
+  (await getCollection("insights")).map((entry) => [entry.data.slug, photoFromKey(entry.data.image)]),
+);
 
 const description =
   "An independent guide to the Portugal HQA visa: eligibility, indicative investment, the application process, and how it compares with the Golden Visa.";
@@ -37,12 +42,13 @@ const faqLd = {
   title="Portugal HQA Visa"
   documentTitle="Portugal HQA Visa | Independent Guide for Investors and Families"
   description={description}
-  image={photos.hero.src}
+  image={photos.lisbonSkylineAlfama.image.src}
   jsonLd={[faqLd]}
 >
   <Hero
-    image={photos.hero.src}
-    alt={photos.hero.alt}
+    image={photos.lisbonSkylineAlfama.image}
+    alt={photos.lisbonSkylineAlfama.alt}
+    objectPosition={photos.lisbonSkylineAlfama.objectPosition}
     title="Portugal's quiet route to European residence"
     deck="How the HQA programme works for founders, investors and their families"
     href="/insights/hqa-explained"
@@ -51,29 +57,33 @@ const faqLd = {
   <Container class="home-top">
     <StoryGrid>
       <StoryCard
-        image={photos.office.src}
-        alt={photos.office.alt}
+        image={insightPhoto["hqa-explained"].image}
+        alt={insightPhoto["hqa-explained"].alt}
+        objectPosition={insightPhoto["hqa-explained"].objectPosition}
         category="Programme"
         title="What the HQA residency route is, and who it is really for"
         href="/insights/hqa-explained"
       />
       <StoryCard
-        image={photos.facade.src}
-        alt={photos.facade.alt}
+        image={insightPhoto["hqa-vs-golden-visa"].image}
+        alt={insightPhoto["hqa-vs-golden-visa"].alt}
+        objectPosition={insightPhoto["hqa-vs-golden-visa"].objectPosition}
         category="Comparison"
         title="HQA or the Golden Visa: how the two routes differ in 2026"
         href="/insights/hqa-vs-golden-visa"
       />
       <StoryCard
-        image={photos.rooftops.src}
-        alt={photos.rooftops.alt}
+        image={insightPhoto["family-members"].image}
+        alt={insightPhoto["family-members"].alt}
+        objectPosition={insightPhoto["family-members"].objectPosition}
         category="Families"
         title="Bringing your spouse, children and parents to Portugal"
         href="/insights/family-members"
       />
       <StoryCard
-        image={photos.porto.src}
-        alt={photos.porto.alt}
+        image={insightPhoto["tax-for-new-residents"].image}
+        alt={insightPhoto["tax-for-new-residents"].alt}
+        objectPosition={insightPhoto["tax-for-new-residents"].objectPosition}
         category="Tax"
         title="Portugal's tax landscape for new residents, explained simply"
         href="/insights/tax-for-new-residents"
@@ -94,8 +104,9 @@ const faqLd = {
 
   <div style="height:64px"></div>
   <PhotoBand
-    image={photos.coast.src}
-    alt={photos.coast.alt}
+    image={photos.mertolaAlentejoRiver.image}
+    alt={photos.mertolaAlentejoRiver.alt}
+    objectPosition={photos.mertolaAlentejoRiver.objectPosition}
     title="Speak privately with a specialist"
     deck="A confidential first conversation, with no obligation"
     href="/#consultation"
@@ -137,29 +148,33 @@ const faqLd = {
   <Container>
     <StoryGrid>
       <StoryCard
-        image={photos.cascais.src}
-        alt={photos.cascais.alt}
+        image={insightPhoto["where-to-live"].image}
+        alt={insightPhoto["where-to-live"].alt}
+        objectPosition={insightPhoto["where-to-live"].objectPosition}
         category="Living"
         title="Lisbon, Cascais or Comporta: where international families settle"
         href="/insights/where-to-live"
       />
       <StoryCard
-        image={photos.tram.src}
-        alt={photos.tram.alt}
+        image={insightPhoto["timeline"].image}
+        alt={insightPhoto["timeline"].alt}
+        objectPosition={insightPhoto["timeline"].objectPosition}
         category="Process"
         title="A realistic timeline from first call to residence card"
         href="/insights/timeline"
       />
       <StoryCard
-        image={photos.building.src}
-        alt={photos.building.alt}
+        image={insightPhoto["where-the-capital-goes"].image}
+        alt={insightPhoto["where-the-capital-goes"].alt}
+        objectPosition={insightPhoto["where-the-capital-goes"].objectPosition}
         category="Investment"
         title="Where HQA capital actually goes, and what you get back"
         href="/insights/where-the-capital-goes"
       />
       <StoryCard
-        image={photos.sintra.src}
-        alt={photos.sintra.alt}
+        image={insightPhoto["residence-to-citizenship"].image}
+        alt={insightPhoto["residence-to-citizenship"].alt}
+        objectPosition={insightPhoto["residence-to-citizenship"].objectPosition}
         category="Citizenship"
         title="From residence to a Portuguese passport: what to expect"
         href="/insights/residence-to-citizenship"

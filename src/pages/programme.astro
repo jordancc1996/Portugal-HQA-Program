@@ -1,28 +1,41 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
+import raw from "../content/pages/programme.md?raw";
 import PageLayout from "../layouts/PageLayout.astro";
 import Facts from "../components/Facts.astro";
+import Prose from "../components/Prose.astro";
+import PhotoFigure from "../components/PhotoFigure.astro";
 import { daysInPortugal, figuresLine, startingInvestment, travelArea, yearsToCitizenship } from "../data/facts";
+import { photos } from "../data/photos";
+import { splitAtHeadings } from "../lib/split-markdown";
 
 const page = await getEntry("pages", "programme");
 if (!page) throw new Error("Missing page: programme");
-const { Content } = await render(page);
+const { preamble, sections } = splitAtHeadings(raw);
+const header = photos.lisbonSkylineAlfama;
 ---
 
 <PageLayout
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
-  image={page.data.image}
-  imageAlt={page.data.imageAlt}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[
     { name: "The programme", href: "/programme" },
     { name: "The HQA residency route", href: "/programme" },
   ]}
 >
-  <div class="prose">
-    <Content />
-  </div>
+  <Prose markdown={preamble} />
+  {
+    sections.map((section, index) => (
+      <>
+        <Prose markdown={`## ${section.title}\n\n${section.text}`} />
+        {index === 0 && <PhotoFigure photo={photos.coimbraUniversityCourtyard} size="wide" />}
+      </>
+    ))
+  }
   <Fragment slot="wide">
     <Facts
       note={figuresLine}
@@ -33,5 +46,8 @@ const { Content } = await render(page);
         { value: travelArea, label: "Travel for the family" },
       ]}
     />
+  </Fragment>
+  <Fragment slot="before-cta">
+    <PhotoFigure photo={photos.lisbon25AbrilBridgeSunset} size="full" ratio="16:9" />
   </Fragment>
 </PageLayout>

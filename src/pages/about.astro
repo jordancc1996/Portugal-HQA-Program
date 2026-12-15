@@ -2,6 +2,9 @@
 import { getEntry, render } from "astro:content";
 import PageLayout from "../layouts/PageLayout.astro";
 import { specialistLabel } from "../data/site";
+import { photos } from "../data/photos";
+
+const header = photos.lisbonBelemTower;
 
 const page = await getEntry("pages", "about");
 if (!page) throw new Error("Missing page: about");
@@ -12,6 +15,9 @@ const { Content } = await render(page);
   title={page.data.title}
   description={page.data.description}
   label={page.data.label}
+  image={header.image}
+  imageAlt={header.alt}
+  objectPosition={header.objectPosition}
   crumbs={[{ name: "About", href: "/about" }]}
 >
   <div class="prose">

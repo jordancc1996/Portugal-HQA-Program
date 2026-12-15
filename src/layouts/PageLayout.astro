@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import ConsultationCTA from "../components/ConsultationCTA.astro";
 import { figuresLine } from "../data/facts";
@@ -14,8 +15,9 @@ interface Props {
   description: string;
   label: string;
   crumbs: Crumb[];
-  image?: string;
+  image?: ImageMetadata;
   imageAlt?: string;
+  objectPosition?: string;
   cta?: boolean;
   figures?: boolean;
   jsonLd?: Record<string, unknown>[];
@@ -28,6 +30,7 @@ const {
   crumbs,
   image,
   imageAlt = "",
+  objectPosition,
   cta = true,
   figures = false,
   jsonLd = [],
@@ -49,14 +52,25 @@ const breadcrumbLd = {
   title={title}
   documentTitle={`${title} | Portugal HQA Program`}
   description={description}
-  image={image}
+  image={image?.src}
   jsonLd={[breadcrumbLd, ...jsonLd]}
 >
   {
     image ? (
       <section class="hero hero--page">
         <div class="hero__media">
-          <Image class="fade-img" src={image} alt={imageAlt} width={2000} height={1333} loading="eager" />
+          <Image
+            class="fade-img"
+            src={image}
+            alt={imageAlt}
+            widths={[640, 960, 1280, 1920]}
+            sizes="100vw"
+            format="webp"
+            quality={80}
+            loading="eager"
+            fetchpriority="high"
+            style={objectPosition ? `object-position: ${objectPosition}` : undefined}
+          />
           <div class="shade"></div>
         </div>
         <div class="hero__copy">
@@ -80,6 +94,7 @@ const breadcrumbLd = {
   }
   <slot name="wide" />
   {figures && <p class="figures-line">{figuresLine}</p>}
+  <slot name="before-cta" />
   {cta && <ConsultationCTA />}
   <slot name="after" />
 </BaseLayout>

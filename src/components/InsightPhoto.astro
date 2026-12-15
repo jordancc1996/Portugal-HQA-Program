@@ -1,0 +1,78 @@
+---
+import PhotoFigure from "./PhotoFigure.astro";
+import PhotoPair from "./PhotoPair.astro";
+import { photos } from "../data/photos";
+
+interface Props {
+  slug: string;
+  place: "first" | "second";
+}
+
+const { slug, place } = Astro.props;
+---
+
+{
+  slug === "hqa-explained" && place === "first" && (
+    <PhotoFigure photo={photos.coimbraUniversityCourtyard} size="wide" />
+  )
+}
+{
+  slug === "hqa-explained" && place === "second" && (
+    <PhotoFigure photo={photos.lisbonSkylineAlfama} size="column" />
+  )
+}
+{
+  slug === "hqa-vs-golden-visa" && place === "first" && (
+    <PhotoPair left={photos.lisbonBelemTower} right={photos.lisbonStreetRiverView} />
+  )
+}
+{
+  slug === "family-members" && place === "first" && (
+    <PhotoFigure photo={photos.cascaisBayBoats} size="wide" />
+  )
+}
+{
+  slug === "tax-for-new-residents" && place === "first" && (
+    <PhotoFigure photo={photos.portoRibeiraBridgeArch} size="wide" />
+  )
+}
+{
+  slug === "tax-for-new-residents" && place === "second" && (
+    <PhotoFigure photo={photos.baixaSantaJustaLift} size="column" ratio="4:5" />
+  )
+}
+{
+  slug === "where-to-live" && place === "first" && (
+    <PhotoFigure photo={photos.algarveVillaSeaView} size="wide" ratio="4:5" />
+  )
+}
+{
+  slug === "where-to-live" && place === "second" && (
+    <PhotoPair left={photos.cascaisSantaMartaLighthouse} right={photos.monsarazWhitewashedStreet} />
+  )
+}
+{
+  slug === "timeline" && place === "first" && (
+    <PhotoFigure photo={photos.lisbonEstrelaGarden} size="wide" />
+  )
+}
+{
+  slug === "timeline" && place === "second" && (
+    <PhotoFigure photo={photos.faroRiaFormosaRooftops} size="column" ratio="4:5" />
+  )
+}
+{
+  slug === "where-the-capital-goes" && place === "first" && (
+    <PhotoFigure photo={photos.coimbraUniversityDusk} size="wide" />
+  )
+}
+{
+  slug === "residence-to-citizenship" && place === "first" && (
+    <PhotoFigure photo={photos.mertolaAlentejoRiver} size="wide" />
+  )
+}
+{
+  slug === "residence-to-citizenship" && place === "second" && (
+    <PhotoFigure photo={photos.douroQuintaTerrace} size="column" ratio="4:5" />
+  )
+}
