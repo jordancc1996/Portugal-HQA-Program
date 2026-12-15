@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist/client");
@@ -60,6 +60,25 @@ for (const file of walkXml(sitemapDir)) {
   const xml = readFileSync(file, "utf8");
   if (xml.includes("/keystatic") || xml.includes("/api/keystatic")) {
     failures.push(`${path.relative(dist, file)} lists Keystatic`);
+  }
+}
+
+function walkAvif(dir) {
+  if (!existsSync(dir)) return [];
+  const files = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...walkAvif(full));
+    else if (entry.name.endsWith(".avif")) files.push(full);
+  }
+  return files;
+}
+
+const avifLimit = 400 * 1024;
+for (const file of walkAvif(dist)) {
+  const size = statSync(file).size;
+  if (size > avifLimit) {
+    failures.push(`${path.relative(dist, file)}: AVIF ${Math.round(size / 1024)}KB exceeds 400KB`);
   }
 }
 

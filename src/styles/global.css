@@ -1462,6 +1462,14 @@ select.field__control {
   max-height: 70vh;
 }
 
+.hero__media picture,
+.band__media picture,
+.photo__frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .photo__frame img {
   display: block;
   width: 100%;

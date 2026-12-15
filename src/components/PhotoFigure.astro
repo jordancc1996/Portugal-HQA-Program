@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, Picture } from "astro:assets";
 import type { Photo } from "../data/photos";
 
 interface Props {
@@ -23,16 +23,32 @@ const widths = size === "full" ? [640, 960, 1280, 1920, 2400] : [640, 960, 1280,
 
 <figure class:list={["photo", `photo--${size}`, `photo--${ratio.replace(":", "-")}`]}>
   <div class="photo__frame">
-    <Image
-      src={photo.image}
-      alt={photo.alt}
-      widths={widths}
-      sizes={sizes}
-      format="avif"
-      quality={30}
-      loading="lazy"
-      style={position ? `object-position: ${position}` : undefined}
-    />
+    {
+      size === "full" ? (
+        <Picture
+          src={photo.image}
+          alt={photo.alt}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={widths}
+          sizes={sizes}
+          quality={30}
+          loading="lazy"
+          style={position ? `object-position: ${position}` : undefined}
+        />
+      ) : (
+        <Image
+          src={photo.image}
+          alt={photo.alt}
+          widths={widths}
+          sizes={sizes}
+          format="avif"
+          quality={30}
+          loading="lazy"
+          style={position ? `object-position: ${position}` : undefined}
+        />
+      )
+    }
   </div>
   {caption && <figcaption class="photo__caption">{caption}</figcaption>}
 </figure>
