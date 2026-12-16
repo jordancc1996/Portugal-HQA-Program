@@ -1,20 +1,22 @@
 ---
-title: "Bringing your spouse, children and parents to Portugal"
-description: "Who can usually join an HQA applicant, how family reunification follows the residence card, and what schools and healthcare in Portugal do not decide."
+title: Bringing your spouse, children and parents to Portugal
+description: >-
+  Who can usually join an HQA applicant, how family reunification follows the
+  residence card, and what schools and healthcare in Portugal do not decide.
 category: Families
 image: faroRiaFormosaRooftops
-imageAlt: "Rooftops in Faro with the Ria Formosa lagoon beyond"
-readTime: "6 min read"
+imageAlt: Rooftops in Faro with the Ria Formosa lagoon beyond
+readTime: 6 min read
 updated: 2026-12-04
+mentions: []
 ---
-
 A residence plan that ignores the household is an unfinished plan. HQA files are often built for a spouse or partner, for minor children, for dependent adult children who are still in education, and, in some cases, for dependent parents. The precise list is a legal question. The practical list is the one you should put on the table at the first call.
 
 The [families page](/families) is the short version. This note is the slightly longer one: who tends to be included, and what "included" does and does not mean.
 
 ## How reunification usually works
 
-Family reunification is its own procedure. It is not a surname added to the principal form. In the usual sequence, the principal applicant reaches a residence permit first, and the family file follows. Civil documents do the work: marriage or partnership records, birth records, and evidence of dependency where the relative is an adult.
+Family reunification is its own procedure. The principal applicant reaches a residence permit first and then followed by family filing. Civil documents do the majority of the work which include marriage or partnership records, birth records, and evidence of dependency where the relative is an adult.
 
 Means of subsistence and health insurance come back into the file at this stage. A clean principal application does not excuse thin documents for a child or a parent. The consulate, and later AIMA, will ask for the set that applies to your post. That set is confirmed on the [process page](/process), not guessed from a blog.
 
