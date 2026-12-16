@@ -1,9 +1,14 @@
 ---
+import { Picture, getImage } from "astro:assets";
+import { photos, type PhotoKey } from "../data/photos";
+
 interface Item {
   title: string;
   url: string;
   source: string;
   published: string;
+  image?: string;
+  summary?: string;
 }
 
 interface Props {
@@ -12,23 +17,96 @@ interface Props {
 
 const { items } = Astro.props;
 
+const fallbackOrder = [
+  "lisbonBelemTower",
+  "portoDomLuisBridgeSunset",
+  "lisbon25AbrilBridgeSunset",
+  "lisbonStreetRiverView",
+  "lisbonSkylineAlfama",
+] as const satisfies readonly PhotoKey[];
+
+const fallbackSrc: Record<(typeof fallbackOrder)[number], string> = {
+  lisbonBelemTower: "",
+  portoDomLuisBridgeSunset: "",
+  lisbon25AbrilBridgeSunset: "",
+  lisbonStreetRiverView: "",
+  lisbonSkylineAlfama: "",
+};
+
+for (const key of fallbackOrder) {
+  const optimized = await getImage({
+    src: photos[key].image,
+    width: 960,
+    height: 640,
+    format: "webp",
+    quality: 30,
+    fit: "cover",
+  });
+  fallbackSrc[key] = optimized.src;
+}
+
 const dateLabel = (iso: string) =>
   new Date(iso)
     .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
     .toUpperCase();
+
+function fallbackKey(item: Item): (typeof fallbackOrder)[number] {
+  const text = `${item.title} ${item.summary ?? ""}`.toLowerCase();
+  if (/\b(citizenship|nationality)\b/.test(text)) return "lisbonBelemTower";
+  if (/\btax(?:es)?\b/.test(text)) return "portoDomLuisBridgeSunset";
+  if (/\bgolden visa\b|\binvestments?\b/.test(text)) return "lisbon25AbrilBridgeSunset";
+  if (/\baima\b|\bpermits?\b|\bvisas?\b/.test(text)) return "lisbonStreetRiverView";
+  return "lisbonSkylineAlfama";
+}
 ---
 
 <ul class="news-list">
   {
-    items.map((item) => (
-      <li>
-        <span class="news-list__meta">
-          {item.source} · {dateLabel(item.published)}
-        </span>
-        <a class="news-list__title" href={item.url} target="_blank" rel="noopener nofollow">
-          {item.title}
-        </a>
-      </li>
-    ))
+    items.map((item) => {
+      const key = fallbackKey(item);
+      const photo = photos[key];
+      return (
+        <li>
+          <a class="news-list__link" href={item.url} target="_blank" rel="noopener nofollow">
+            <span class="news-list__media">
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt=""
+                  width="160"
+                  height="107"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  data-fallback={fallbackSrc[key]}
+                  data-position={photo.objectPosition ?? "center"}
+                  onerror="this.onerror=null;this.src=this.dataset.fallback;this.style.objectPosition=this.dataset.position"
+                />
+              ) : (
+                <Picture
+                  src={photo.image}
+                  alt=""
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  widths={[640, 960, 1280]}
+                  sizes="(max-width: 639px) 100vw, 160px"
+                  quality={30}
+                  loading="lazy"
+                  decoding="async"
+                  style={photo.objectPosition ? `object-position: ${photo.objectPosition}` : undefined}
+                />
+              )}
+            </span>
+            <span class="news-list__copy">
+              <span class="news-list__meta">
+                {item.source} · {dateLabel(item.published)}
+              </span>
+              <span class="news-list__title">{item.title}</span>
+              {item.summary && <span class="news-list__summary">{item.summary}</span>}
+            </span>
+          </a>
+        </li>
+      );
+    })
   }
 </ul>

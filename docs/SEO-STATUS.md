@@ -41,6 +41,7 @@ Last updated: 2026-12-14. Main: first local commit, not pushed.
 | 2026-12-15 | Logo, favicons and a JPG social image. Social meta no longer uses AVIF. | Not merged. | — |
 | 2026-12-15 | Footer wordmark uses the dark logo. Favicon and social image rebuilt from the brand vectors. | Not merged. | — |
 | 2026-12-15 | Header and footer use the original logo vectors. Favicon and social image rebuilt from those files. | Not merged. | — |
+| 2026-12-15 | News rows show a publisher image or a site photo, plus a short summary. | Not merged. | — |
 
 ## Open items (in order)
 1. The site has a local commit and is not merged. Owner approval is still needed before a merge.
