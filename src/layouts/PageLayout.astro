@@ -1,7 +1,6 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { socialImage } from "../lib/social-image";
 import BaseLayout from "./BaseLayout.astro";
 import ConsultationCTA from "../components/ConsultationCTA.astro";
 import { figuresLine } from "../data/facts";
@@ -37,7 +36,6 @@ const {
   jsonLd = [],
 } = Astro.props;
 
-const social = image ? await socialImage(image) : undefined;
 const trail = [{ name: "Home", href: "/" }, ...crumbs];
 const breadcrumbLd = {
   "@type": "BreadcrumbList",
@@ -54,7 +52,6 @@ const breadcrumbLd = {
   title={title}
   documentTitle={`${title} | Portugal HQA Program`}
   description={description}
-  image={social?.src}
   jsonLd={[breadcrumbLd, ...jsonLd]}
 >
   {

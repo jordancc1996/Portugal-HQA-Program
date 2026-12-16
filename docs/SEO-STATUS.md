@@ -38,6 +38,7 @@ Last updated: 2026-12-14. Main: first local commit, not pushed.
 | 2026-12-15 | Full-size 2800px photographs. Large slots request up to 2400px. | Not merged. | — |
 | 2026-12-15 | Large photographs serve AVIF with a WebP fallback. The 400KB check covers AVIF only. | Not merged. | — |
 | 2026-12-15 | Story cards, column, wide and pair images also serve a WebP fallback. | Not merged. | — |
+| 2026-12-15 | Logo, favicons and a JPG social image. Social meta no longer uses AVIF. | Not merged. | — |
 
 ## Open items (in order)
 1. The site has a local commit and is not merged. Owner approval is still needed before a merge.

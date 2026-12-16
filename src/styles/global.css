@@ -198,13 +198,14 @@ p {
 }
 
 .wordmark {
-  color: var(--color-text);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
+  display: block;
+  line-height: 0;
+}
+
+.wordmark svg {
+  display: block;
+  height: 28px;
+  width: auto;
 }
 
 .header-nav {
@@ -249,8 +250,8 @@ p {
 }
 
 @media (min-width: 1024px) {
-  .wordmark {
-    font-size: 30px;
+  .wordmark svg {
+    height: 34px;
   }
 
   .header-nav,
@@ -963,11 +964,14 @@ select.field__control {
 }
 
 .footer-wordmark {
-  color: var(--color-text);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  display: block;
+  line-height: 0;
+}
+
+.footer-wordmark svg {
+  display: block;
+  height: 28px;
+  width: auto;
 }
 
 .footer-links {
