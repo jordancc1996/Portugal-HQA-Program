@@ -17,7 +17,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: "22.x"
+          check-latest: true
           cache: npm
       - run: npm install --no-audit --no-fund
       - run: node scripts/fetch-news.mjs
