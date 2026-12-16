@@ -47,6 +47,7 @@ Last updated: 2026-12-16. Main: origin/main.
 | 2026-12-15 | Dev uses GitHub Keystatic storage when KEYSTATIC_STORAGE=github. | Local commit. | — |
 | 2026-12-16 | Keystatic API reads GitHub credentials from the server environment on each request. | Build and checks passed. | — |
 | 2026-12-16 | Insight URLs come from the file name. The slug field is no longer in the frontmatter. | Build and checks passed. | — |
+| 2026-12-16 | News workflow uses Node 22 so npm ci matches package.json engines. | Workflow only. | — |
 
 ## Open items (in order)
 1. The repository is on GitHub as main. Owner approval is still needed before a production deploy.
