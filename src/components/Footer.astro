@@ -1,6 +1,6 @@
 ---
 import { footerNav, socialNav } from "../data/navigation";
-import LogoWhite from "../assets/brand/logo-white.svg";
+import Logo from "../assets/brand/logo.svg";
 import { address, siteDisclaimer } from "../data/site";
 import WideContainer from "./WideContainer.astro";
 
@@ -29,7 +29,7 @@ const icons: Record<string, string> = {
     </div>
     <hr class="footer-line" />
     <div class="footer-row">
-      <a class="footer-wordmark" href="/" aria-label="Portugal HQA Program"><LogoWhite /></a>
+      <a class="footer-wordmark" href="/" aria-label="Portugal HQA Program"><Logo /></a>
       <nav class="footer-links" aria-label="Footer">
         {footerNav.map((item) => (
           <a class="nav-link" href={item.href} aria-current={Astro.url.pathname === item.href ? "page" : undefined}>{item.label}</a>
