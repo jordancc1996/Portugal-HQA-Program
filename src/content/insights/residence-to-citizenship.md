@@ -6,7 +6,6 @@ image: douroValleyRiver
 imageAlt: "Terraced vineyards along the Douro river in the Douro Valley"
 readTime: "7 min read"
 updated: 2026-12-14
-slug: residence-to-citizenship
 mentions:
   - yearsToCitizenship
   - daysInPortugal

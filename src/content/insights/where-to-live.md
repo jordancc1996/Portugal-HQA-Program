@@ -6,7 +6,6 @@ image: cascaisBayBoats
 imageAlt: "Fishing boats in Cascais bay"
 readTime: "6 min read"
 updated: 2026-12-08
-slug: where-to-live
 ---
 
 The permit does not choose the house. Families who use the HQA route tend to look at three kinds of place: Lisbon itself, the coast at Cascais, and the quieter stretch around Comporta. Each one is a different week. None of them is a recommendation, and none of them comes with a price on this page.

@@ -19,7 +19,7 @@ import { faqs } from "../data/faq";
 import { photoFromKey, photos } from "../data/photos";
 
 const insightPhoto = Object.fromEntries(
-  (await getCollection("insights")).map((entry) => [entry.data.slug, photoFromKey(entry.data.image)]),
+  (await getCollection("insights")).map((entry) => [entry.id, photoFromKey(entry.data.image)]),
 );
 
 const description =

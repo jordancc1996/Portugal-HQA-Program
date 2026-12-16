@@ -6,7 +6,6 @@ image: coimbraUniversityCourtyard
 imageAlt: "The courtyard of Paço das Escolas at the University of Coimbra"
 readTime: "6 min read"
 updated: 2026-12-12
-slug: where-the-capital-goes
 mentions:
   - startingInvestment
 ---

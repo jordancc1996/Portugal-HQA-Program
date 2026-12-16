@@ -98,6 +98,22 @@ export default config({
         }),
         readTime: fields.text({ label: "Read time" }),
         updated: fields.date({ label: "Updated", validation: { isRequired: true } }),
+        mentions: fields.array(
+          fields.select({
+            label: "Figure",
+            options: [
+              { label: "Starting investment", value: "startingInvestment" },
+              { label: "Days in Portugal", value: "daysInPortugal" },
+              { label: "Years to citizenship", value: "yearsToCitizenship" },
+              { label: "Typical timeline", value: "typicalTimeline" },
+            ],
+            defaultValue: "daysInPortugal",
+          }),
+          {
+            label: "Mentions",
+            itemLabel: (props) => props.value,
+          },
+        ),
         body: fields.markdoc({ label: "Body", extension: "md" }),
       },
     }),
@@ -114,8 +130,6 @@ export default config({
           multiline: true,
           validation: { length: { max: 160 } },
         }),
-        image: fields.text({ label: "Image" }),
-        imageAlt: fields.text({ label: "Image alt" }),
         body: fields.markdoc({ label: "Body", extension: "md" }),
       },
     }),

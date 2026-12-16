@@ -6,7 +6,6 @@ image: faroRiaFormosaRooftops
 imageAlt: "Rooftops in Faro with the Ria Formosa lagoon beyond"
 readTime: "6 min read"
 updated: 2026-12-04
-slug: family-members
 ---
 
 A residence plan that ignores the household is an unfinished plan. HQA files are often built for a spouse or partner, for minor children, for dependent adult children who are still in education, and, in some cases, for dependent parents. The precise list is a legal question. The practical list is the one you should put on the table at the first call.

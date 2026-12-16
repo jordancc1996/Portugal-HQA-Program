@@ -6,7 +6,6 @@ image: lisbon25AbrilBridgeSunset
 imageAlt: "The 25 de Abril bridge at sunset in Lisbon"
 readTime: "6 min read"
 updated: 2026-12-02
-slug: hqa-vs-golden-visa
 ---
 
 People often hold these two routes up as alternatives. They answer different questions. HQA is tied to a qualifying activity in technology, research or innovation. The Golden Visa is a separate investment route. Treating them as two prices for the same permit is how files get started in the wrong place.

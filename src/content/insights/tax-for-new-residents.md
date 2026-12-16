@@ -6,7 +6,6 @@ image: portoDomLuisBridgeSunset
 imageAlt: "The Dom Luís I bridge and the Douro at sunset in Porto"
 readTime: "6 min read"
 updated: 2026-12-06
-slug: tax-for-new-residents
 ---
 
 A residence card and a tax residence are not the same decision. You can hold a Portuguese residence permit and still need a separate answer on where you are tax resident. That answer depends on time spent in Portugal and on your ties to the country: home, family, and the centre of your economic life. This article does not turn that test into a formula.

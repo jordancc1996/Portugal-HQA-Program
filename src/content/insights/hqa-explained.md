@@ -6,7 +6,6 @@ image: lisbonBelemTower
 imageAlt: "Belém Tower in Lisbon, seen from the shore"
 readTime: "6 min read"
 updated: 2026-12-01
-slug: hqa-explained
 mentions:
   - daysInPortugal
   - yearsToCitizenship

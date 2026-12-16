@@ -21,7 +21,6 @@ const insights = defineCollection({
     imageAlt: z.string(),
     readTime: z.string(),
     updated: z.coerce.date(),
-    slug: z.string(),
     mentions: z
       .array(z.enum(["startingInvestment", "daysInPortugal", "yearsToCitizenship", "typicalTimeline"]))
       .optional(),

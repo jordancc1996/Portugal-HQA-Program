@@ -21,7 +21,7 @@ import {
 export async function getStaticPaths() {
   const insights = await getCollection("insights");
   return insights.map((entry) => ({
-    params: { slug: entry.data.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
@@ -32,11 +32,11 @@ const rawFiles = import.meta.glob("../../content/insights/*.md", {
   import: "default",
   eager: true,
 }) as Record<string, string>;
-const raw = Object.entries(rawFiles).find(([path]) => path.endsWith(`/${entry.data.slug}.md`))?.[1] ?? "";
+const raw = Object.entries(rawFiles).find(([path]) => path.endsWith(`/${entry.id}.md`))?.[1] ?? "";
 const { preamble, sections } = splitAtHeadings(raw);
 const cover = photoFromKey(entry.data.image);
 const others = (await getCollection("insights"))
-  .filter((item) => item.data.slug !== entry.data.slug)
+  .filter((item) => item.id !== entry.id)
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
   .slice(0, 2);
 
@@ -75,7 +75,7 @@ const articleLd = {
   figures
   crumbs={[
     { name: "Insights", href: "/insights" },
-    { name: entry.data.title, href: `/insights/${entry.data.slug}` },
+    { name: entry.data.title, href: `/insights/${entry.id}` },
   ]}
   jsonLd={[articleLd]}
 >
@@ -87,15 +87,15 @@ const articleLd = {
       return (
         <>
           <Prose markdown={`## ${section.title}\n\n${section.text}`} />
-          {index === 1 && <InsightPhoto slug={entry.data.slug} place="first" />}
-          {(index === 3 || last) && <InsightPhoto slug={entry.data.slug} place="second" />}
+          {index === 1 && <InsightPhoto slug={entry.id} place="first" />}
+          {(index === 3 || last) && <InsightPhoto slug={entry.id} place="second" />}
         </>
       );
     })
   }
   <div class="prose">
     {
-      (entry.data.slug === "timeline" || entry.data.slug === "hqa-vs-golden-visa") && (
+      (entry.id === "timeline" || entry.id === "hqa-vs-golden-visa") && (
         <p>
           Portugal's new Nationality Law took effect in May 2026. Citizenship now generally requires {yearsToCitizenship} of legal residence for non-EU nationals, {yearsToCitizenshipNote}, counted from the first residence permit.{" "}
           <a href="/insights/residence-to-citizenship">From residence to a Portuguese passport</a> is the longer note.
@@ -103,7 +103,7 @@ const articleLd = {
       )
     }
     {
-      entry.data.slug === "residence-to-citizenship" && (
+      entry.id === "residence-to-citizenship" && (
         <p>
           The law changed in 2026. For most people who are not EU nationals, the period before applying for citizenship is now generally {yearsToCitizenship}. {yearsToCitizenshipNote}. Transitional rules may apply to people who were already resident. Check your own case with Portuguese counsel.
         </p>
@@ -115,7 +115,7 @@ const articleLd = {
       ))
     }
     {
-      entry.data.slug === "hqa-vs-golden-visa" && (
+      entry.id === "hqa-vs-golden-visa" && (
         <ul class="quiet-list compare">
           <li>
             <span>Question</span>
@@ -146,7 +146,7 @@ const articleLd = {
       )
     }
     {
-      entry.data.slug === "tax-for-new-residents" && (
+      entry.id === "tax-for-new-residents" && (
         <p>
           The regime people ask about by name is {incentiveRegime}. Whether it fits a file is a question for a Portuguese tax adviser. This article does not set out rates.
         </p>
@@ -165,7 +165,7 @@ const articleLd = {
               objectPosition={photoFromKey(item.data.image).objectPosition}
               category={item.data.category}
               title={item.data.title}
-              href={`/insights/${item.data.slug}`}
+              href={`/insights/${item.id}`}
             />
           ))
         }

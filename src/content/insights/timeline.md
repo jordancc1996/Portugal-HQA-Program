@@ -6,7 +6,6 @@ image: lisbonStreetRiverView
 imageAlt: "A steep street in Lisbon with the river at the end of the view"
 readTime: "6 min read"
 updated: 2026-12-10
-slug: timeline
 mentions:
   - typicalTimeline
   - daysInPortugal
