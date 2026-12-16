@@ -27,7 +27,7 @@ Production storage in `keystatic.config.ts` is the GitHub repository `jordancc19
 1. The project is pushed to https://github.com/jordancc1996/Portugal-HQA-Program.
 2. `keystatic.config.ts` already names that owner and repository.
 3. Install the Keystatic GitHub App on that repository: https://github.com/apps/keystatic. Give it access to the repository contents.
-4. Deploy the site on Vercel. The `@astrojs/vercel` adapter is already configured. Public pages stay prerendered. Only the Keystatic admin and its API routes run on the server.
+4. Deploy the site on Vercel. The `@astrojs/vercel` adapter is already configured. Public pages stay prerendered. Only the Keystatic admin and its API routes run on the server. Set `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, and `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` for Production. The API route reads the first three from `process.env` on each request. The admin UI receives the app slug from `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` when the site is built.
 5. Open `https://portugalhqaprogram.com/keystatic` and sign in with GitHub. Saving there commits to the repository. Vercel deploys that commit in the usual way.
 
 The daily news job is separate. `.github/workflows/refresh-news.yml` runs at 06:00 UTC, commits `src/data/news.json` when it changed, and pushes. That push is what deploys the new headlines.

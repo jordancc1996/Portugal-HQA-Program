@@ -1,6 +1,6 @@
 # Portugal HQA Program — SEO status
 
-Last updated: 2026-12-15. Main: origin/main.
+Last updated: 2026-12-16. Main: origin/main.
 
 ## Site facts
 - Preferred host: https://portugalhqaprogram.com · Stack: Astro static, Tailwind CSS v4 · Staging: not set
@@ -45,6 +45,7 @@ Last updated: 2026-12-15. Main: origin/main.
 | 2026-12-15 | News fallback photos rotate so the same site photo is not used within four rows. | Not merged. | — |
 | 2026-12-15 | Keystatic points at jordancc1996/Portugal-HQA-Program. Default branch is main. | Pushed to origin/main. | — |
 | 2026-12-15 | Dev uses GitHub Keystatic storage when KEYSTATIC_STORAGE=github. | Local commit. | — |
+| 2026-12-16 | Keystatic API reads GitHub credentials from the server environment on each request. | Build and checks passed. | — |
 
 ## Open items (in order)
 1. The repository is on GitHub as main. Owner approval is still needed before a production deploy.

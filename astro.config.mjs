@@ -8,6 +8,23 @@ import markdoc from '@astrojs/markdoc';
 import vercel from '@astrojs/vercel';
 import keystatic from '@keystatic/astro';
 
+// The package always injects /api/keystatic. This project serves that URL
+// from src/pages/api/keystatic so the handler can read process.env per request.
+function keystaticIntegration() {
+  const integration = keystatic();
+  const setup = integration.hooks['astro:config:setup'];
+  integration.hooks['astro:config:setup'] = (params) => {
+    setup({
+      ...params,
+      injectRoute(route) {
+        if (String(route.pattern).includes('/api/keystatic')) return;
+        params.injectRoute(route);
+      },
+    });
+  };
+  return integration;
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://portugalhqaprogram.com',
@@ -24,7 +41,7 @@ export default defineConfig({
   integrations: [
     react(),
     markdoc(),
-    keystatic(),
+    keystaticIntegration(),
     sitemap({
       filter: (page) =>
         !page.includes("/404") &&
