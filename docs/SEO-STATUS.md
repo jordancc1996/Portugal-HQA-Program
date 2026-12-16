@@ -49,6 +49,7 @@ Last updated: 2026-12-16. Main: origin/main.
 | 2026-12-16 | Insight URLs come from the file name. The slug field is no longer in the frontmatter. | Build and checks passed. | — |
 | 2026-12-16 | News workflow uses Node 22 and npm install. Lockfile includes the missing @emnapi packages. | Workflow only. | — |
 | 2026-12-16 | News workflow requests the newest Node 22.x so it meets engines >=22.23.4. | Workflow only. | — |
+| 2026-12-16 | News workflow drops the lockfile change from npm install before it commits, and fails only when no news items were fetched. | Workflow only. | — |
 
 ## Open items (in order)
 1. The repository is on GitHub as main. Owner approval is still needed before a production deploy.

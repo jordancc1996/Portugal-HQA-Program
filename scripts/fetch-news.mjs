@@ -339,12 +339,13 @@ for (const source of sources) {
   }
 }
 
-if (fetched === 0) {
-  console.warn("Every news source failed. news.json was left unchanged.");
+if (items.length === 0) {
+  const reason = fetched === 0 ? "Every news source failed." : "No matching news items were fetched.";
+  console.warn(`${reason} news.json was left unchanged.`);
   if (!existsSync(outputPath)) {
     writeFileSync(outputPath, JSON.stringify({ updated: new Date().toISOString(), items: [] }, null, 2) + "\n");
   }
-  process.exit(0);
+  process.exit(1);
 }
 
 let enriched = items;
