@@ -44,6 +44,7 @@ Last updated: 2026-12-15. Main: origin/main.
 | 2026-12-15 | News rows show a publisher image or a site photo, plus a short summary. | Not merged. | — |
 | 2026-12-15 | News fallback photos rotate so the same site photo is not used within four rows. | Not merged. | — |
 | 2026-12-15 | Keystatic points at jordancc1996/Portugal-HQA-Program. Default branch is main. | Pushed to origin/main. | — |
+| 2026-12-15 | Dev uses GitHub Keystatic storage when KEYSTATIC_STORAGE=github. | Local commit. | — |
 
 ## Open items (in order)
 1. The repository is on GitHub as main. Owner approval is still needed before a production deploy.

@@ -14,9 +14,10 @@ const categories = [
 ].map((label) => ({ label, value: label }));
 
 export default config({
-  storage: import.meta.env.PROD
-    ? { kind: "github", repo: { owner: "jordancc1996", name: "Portugal-HQA-Program" } }
-    : { kind: "local" },
+  storage:
+    import.meta.env.PROD || import.meta.env.KEYSTATIC_STORAGE === "github"
+      ? { kind: "github", repo: { owner: "jordancc1996", name: "Portugal-HQA-Program" } }
+      : { kind: "local" },
   ui: {
     navigation: {
       Content: ["insights", "pages"],

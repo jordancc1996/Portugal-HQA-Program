@@ -9,7 +9,7 @@ Keystatic edits the files in this repository. Locally it writes them on disk. In
 
 Keystatic forces the dev server onto `127.0.0.1`. Use that host, not `localhost`, if the admin page does not load.
 
-Local storage is on while `import.meta.env.PROD` is false. Saving in the admin updates the file in the repo. The public pages are still static: refresh the page you changed to see it.
+Local storage is on during `npm run dev` unless `KEYSTATIC_STORAGE=github` is set. Production always uses GitHub storage. Saving in local mode updates the file in the repo. The public pages are still static: refresh the page you changed to see it.
 
 ## What each section edits
 

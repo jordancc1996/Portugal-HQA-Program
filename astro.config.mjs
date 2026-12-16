@@ -16,6 +16,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // The Keystatic admin reads this flag in the browser. The prefix is the
+    // full variable name, so KEYSTATIC_SECRET and the GitHub client secret stay private.
+    envPrefix: ["PUBLIC_", "KEYSTATIC_STORAGE"],
   },
 
   integrations: [
