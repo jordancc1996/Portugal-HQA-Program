@@ -24,7 +24,7 @@ const isCurrent = (href: string) => {
         <span class="burger"></span>
       </button>
       <span class="header-rule" aria-hidden="true"></span>
-      <a class="wordmark" href="/" aria-label="Portugal HQA Program"><Logo /></a>
+      <a class="wordmark" href="/" aria-label="Portugal HQA Program"><Logo aria-hidden="true" /></a>
       <nav class="header-nav" aria-label="Primary">
         {headerNav.map((item) => (
           <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>

@@ -29,7 +29,7 @@ const icons: Record<string, string> = {
     </div>
     <hr class="footer-line" />
     <div class="footer-row">
-      <a class="footer-wordmark" href="/" aria-label="Portugal HQA Program"><Logo /></a>
+      <a class="footer-wordmark" href="/" aria-label="Portugal HQA Program"><Logo aria-hidden="true" /></a>
       <nav class="footer-links" aria-label="Footer">
         {footerNav.map((item) => (
           <a class="nav-link" href={item.href} aria-current={Astro.url.pathname === item.href ? "page" : undefined}>{item.label}</a>
