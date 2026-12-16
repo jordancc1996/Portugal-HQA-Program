@@ -13,12 +13,9 @@ const categories = [
   "Citizenship",
 ].map((label) => ({ label, value: label }));
 
-// git remote get-url origin failed: this repository has no remote named origin.
-const githubOwner = "GITHUB_OWNER";
-
 export default config({
   storage: import.meta.env.PROD
-    ? { kind: "github", repo: { owner: githubOwner, name: "portugalhqaprogram" } }
+    ? { kind: "github", repo: { owner: "jordancc1996", name: "Portugal-HQA-Program" } }
     : { kind: "local" },
   ui: {
     navigation: {

@@ -22,10 +22,10 @@ Local storage is on while `import.meta.env.PROD` is false. Saving in the admin u
 
 ## Production GitHub setup
 
-`git remote get-url origin` did not return an owner. This repository has no remote named `origin`, so `keystatic.config.ts` still has `owner: "GITHUB_OWNER"`.
+Production storage in `keystatic.config.ts` is the GitHub repository `jordancc1996/Portugal-HQA-Program`. The default branch is `main`.
 
-1. Create a GitHub repository named `portugalhqaprogram` and push this project to it.
-2. Replace `GITHUB_OWNER` in `keystatic.config.ts` with the GitHub user or organisation that owns that repository.
+1. The project is pushed to https://github.com/jordancc1996/Portugal-HQA-Program.
+2. `keystatic.config.ts` already names that owner and repository.
 3. Install the Keystatic GitHub App on that repository: https://github.com/apps/keystatic. Give it access to the repository contents.
 4. Deploy the site on Vercel. The `@astrojs/vercel` adapter is already configured. Public pages stay prerendered. Only the Keystatic admin and its API routes run on the server.
 5. Open `https://portugalhqaprogram.com/keystatic` and sign in with GitHub. Saving there commits to the repository. Vercel deploys that commit in the usual way.

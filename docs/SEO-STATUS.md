@@ -1,6 +1,6 @@
 # Portugal HQA Program — SEO status
 
-Last updated: 2026-12-14. Main: first local commit, not pushed.
+Last updated: 2026-12-15. Main: origin/main.
 
 ## Site facts
 - Preferred host: https://portugalhqaprogram.com · Stack: Astro static, Tailwind CSS v4 · Staging: not set
@@ -43,9 +43,10 @@ Last updated: 2026-12-14. Main: first local commit, not pushed.
 | 2026-12-15 | Header and footer use the original logo vectors. Favicon and social image rebuilt from those files. | Not merged. | — |
 | 2026-12-15 | News rows show a publisher image or a site photo, plus a short summary. | Not merged. | — |
 | 2026-12-15 | News fallback photos rotate so the same site photo is not used within four rows. | Not merged. | — |
+| 2026-12-15 | Keystatic points at jordancc1996/Portugal-HQA-Program. Default branch is main. | Pushed to origin/main. | — |
 
 ## Open items (in order)
-1. The site has a local commit and is not merged. Owner approval is still needed before a merge.
+1. The repository is on GitHub as main. Owner approval is still needed before a production deploy.
 2. Social profile URLs, the enquiry inbox, the specialist's name, and official sources for the VERIFY figures are still open.
 3. Legal pages are drafts and are indexable, as requested. They need a lawyer before launch.
 
